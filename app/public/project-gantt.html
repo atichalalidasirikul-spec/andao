@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101917">
+  <meta name="description" content="Editable project schedule for the Nava controlled beta launch target, December 2026.">
+  <title>Nava — Project Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/project-gantt.css">
+  <script src="/project-gantt.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Nava home"><span class="brand-mark">✳</span> nava<span class="brand-period">.</span></a>
+    <div class="topbar-label">PROJECT TIMELINE <span>·</span> DECEMBER 2026</div>
+    <a class="back-link" href="/">Back to Nava <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> CONTROLLED BETA TARGET · 31 DEC 2026</div>
+        <h1>From groundwork<br>to <em>first launch.</em></h1>
+        <p>A working plan for the text-first beta. Adjust task dates, owners, status, and notes below. Changes save in this browser.</p>
+      </div>
+      <aside class="hero-side">
+        <div class="count-label">DAYS IN THE PLAN</div><div class="count-value">24<span> days</span></div>
+        <div class="hero-rule"></div>
+        <div class="launch-label">Target launch</div><div class="launch-date">31 <small>DEC</small></div>
+      </aside>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-star">✦</div>
+    </section>
+
+    <section class="notice" aria-label="Launch condition">
+      <div class="notice-icon">!</div>
+      <div><strong>Ambitious schedule, conditional launch.</strong><span>Thai methodology remains provisional. If payment, delivery, privacy, or reading-quality gates fail, use 31 December as a demo milestone and move customer launch.</span></div>
+      <a href="#timeline-card" class="source-link">View editable timeline ↓</a>
+    </section>
+
+    <section class="toolbar" aria-label="Timeline controls">
+      <div class="legend"><span><i class="key key-critical"></i> Critical path</span><span><i class="key key-track"></i> Parallel track</span><span><i class="key key-milestone">◆</i> Gate</span></div>
+      <div class="controls">
+        <button id="export-button" class="button button-outline" type="button">Export CSV</button>
+        <button id="reset-button" class="button button-quiet" type="button">Reset schedule</button>
+      </div>
+    </section>
+
+    <section class="timeline-card" id="timeline-card" aria-label="Editable Gantt chart">
+      <div class="timeline-scroll" id="timeline-scroll">
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally to view the full schedule <span>→</span></div>
+    </section>
+
+    <section class="below-grid">
+      <article class="gate-card">
+        <div class="section-kicker">DECISION CHECKPOINTS <span>✳</span></div>
+        <h2>Prove readiness<br>before each gate.</h2>
+        <div class="gate-list">
+          <div class="gate-item"><span class="gate-date">10<span>DEC</span></span><div><b>Scope + access</b><p>Beta slice, owners, LINE/payment access, and reviewer availability confirmed.</p></div></div>
+          <div class="gate-item"><span class="gate-date">23<span>DEC</span></span><div><b>Reading quality</b><p>Reproducible engine facts, provisional labels, and reviewed sample reports.</p></div></div>
+          <div class="gate-item"><span class="gate-date">28<span>DEC</span></span><div><b>Customer journey</b><p>Payment integrity, consent, order recovery, and LINE delivery proven end to end.</p></div></div>
+          <div class="gate-item"><span class="gate-date">30<span>DEC</span></span><div><b>Launch decision</b><p>Support, monitoring, privacy, rollback, and release evidence accepted.</p></div></div>
+        </div>
+      </article>
+      <article class="voice-card">
+        <div class="section-kicker">PARALLEL EVALUATION <span>⌁</span></div>
+        <h2>Voice is a test track.</h2>
+        <p>Compare a ChatGPT voice prototype with ElevenLabs narration for Thai quality, latency, privacy, reliability, and cost. Production voice is not on the beta critical path.</p>
+        <div class="voice-options"><span>ChatGPT <small>Prototype</small></span><span class="versus">VS</span><span>ElevenLabs <small>Quality + cost</small></span></div>
+        <div class="voice-foot">DECISION GATE · 21 DECEMBER</div>
+      </article>
+    </section>
+    <section class="footnote"><span class="footnote-mark">✳</span><p><b>How editing works</b><br>Task changes are stored in your browser only. Use Export CSV to share an edited copy; changes do not sync between viewers.</p><p class="footnote-right">Based on the project charter and current app readiness notes · Updated 8 Dec 2026</p></section>
+  </main>
+  <footer><span>© 2026 NAVA PROJECT</span><span>THREE LENSES · ONE PERSONAL READING</span><a href="/">NAVA <b>↗</b></a></footer>
+</body>
+</html>
