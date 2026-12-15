@@ -109,3 +109,13 @@ test('ambiguous daylight-saving birth times require explicit disambiguation', ()
 test('nonexistent daylight-saving birth times are rejected', () => {
   assert.throws(() => localWallTimeToUtc('2024-03-10', '02:30', 'America/New_York'), EngineInputError);
 });
+
+test('Thai chart calculates with Swiss sidereal flags (Swiss adds SEFLG_NONUT)', async () => {
+  const { calculateThaiChart } = await import('../server/engines/thai.mjs');
+  const chart = await calculateThaiChart({ birthDate: '1990-06-15', birthTime: '14:30', timeZone: 'Asia/Bangkok', latitude: 13.7563, longitude: 100.5018, nodeModel: 'mean' });
+  assert.equal(chart.status, 'PROVISIONAL_CALCULATED');
+  const sun = chart.positions.find((p) => p.body === 'Sun');
+  assert.ok(Math.abs(sun.longitude - 60.2232) < 0.001);
+  const unknown = await calculateThaiChart({ birthDate: '1990-06-15', birthTimeAccuracy: 'unknown', timeZone: 'Asia/Bangkok', latitude: 13.7563, longitude: 100.5018 });
+  assert.equal(unknown.status, 'PROVISIONAL_PARTIAL_TIME_UNKNOWN');
+});

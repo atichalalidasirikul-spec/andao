@@ -27,7 +27,7 @@ function localDateAfter(dateText) {
 
 function nodePosition(swe, jdEt, bodyId, flags, name) {
   const result = swe.calc(jdEt, bodyId, flags);
-  const values = requireSwissSuccess(result, flags, `คำนวณ ${name} ไม่สำเร็จ`);
+  const values = requireSwissSuccess(result, flags | swe.constants.SEFLG_NONUT, `คำนวณ ${name} ไม่สำเร็จ`);
   return zodiacPosition(values[0], THAI_SIGNS);
 }
 
@@ -43,7 +43,7 @@ function rangesForUnknownTime(swe, birth, nodeModel) {
     const jdEt = startJd + (endJd - startJd) * sample / 48;
     definitions.forEach(([, constant], index) => {
       const result = swe.calc(jdEt, swe.constants[constant], flags);
-      const values = requireSwissSuccess(result, flags, 'คำนวณช่วงตำแหน่งดาวไม่สำเร็จ');
+      const values = requireSwissSuccess(result, flags | swe.constants.SEFLG_NONUT, 'คำนวณช่วงตำแหน่งดาวไม่สำเร็จ');
       samples[index].push(zodiacPosition(values[0], THAI_SIGNS).longitude);
     });
   }
@@ -106,7 +106,7 @@ export async function calculateThaiChart(input) {
   const flags = swe.constants.SEFLG_SWIEPH | swe.constants.SEFLG_SPEED | swe.constants.SEFLG_SIDEREAL;
   const positions = GRAHAS.map(([body, constant]) => {
     const result = swe.calc(jdEt, swe.constants[constant], flags);
-    const values = requireSwissSuccess(result, flags, `คำนวณ ${body} ไม่สำเร็จ`);
+    const values = requireSwissSuccess(result, flags | swe.constants.SEFLG_NONUT, `คำนวณ ${body} ไม่สำเร็จ`);
     return {
       body,
       ...zodiacPosition(values[0], THAI_SIGNS),
