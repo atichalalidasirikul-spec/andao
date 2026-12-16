@@ -191,7 +191,13 @@ export function buildOverview({ name, focus, place, western, thai, tarot }) {
         tightestAspect: aspect ? { bodyA: aspect.bodyA, bodyB: aspect.bodyB, aspect: aspect.aspect, orb: aspect.orb } : null,
       },
       thai: { status: thai.status, lagna: thai.lagna?.sign || null, sun: thaiSun, moon: thaiMoon, methodology: thai.provenance?.version, validationStatus: thai.provenance?.validationStatus },
-      tarot: { orientationMode: tarot.orientationMode, cards: tarot.cards.map((c) => ({ position: c.position, cardId: c.cardId, orientation: c.orientation })) },
+      tarot: { orientationMode: tarot.orientationMode, cards: tarot.cards.map((c) => ({ position: c.position, positionLabel: c.positionLabel, cardId: c.cardId, name: c.name, nameTh: c.nameTh, arcana: c.arcana, suit: c.suit, orientation: c.orientation })) },
+      // Short labels for the reading screen's summary tiles.
+      highlights: [
+        { id: 'sun', label: 'ดวงอาทิตย์', value: sun.length ? sun.map(signTh).join(' / ') : null },
+        { id: 'moon', label: 'ดวงจันทร์', value: moon.length ? moon.map(signTh).join(' / ') : null },
+        { id: 'ascendant', label: 'ลัคนา', value: western.angles?.ascendant ? signTh(western.angles.ascendant.sign) : null },
+      ].filter((h) => h.value),
     },
   };
 }
