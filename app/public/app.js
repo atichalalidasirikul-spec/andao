@@ -12,7 +12,7 @@ const submit = form.querySelector('button[type="submit"]');
 place.innerHTML = BIRTH_PLACES.map((p) => `<option value="${p.id}">${p.th}</option>`).join('') + '<option value="other">ที่อื่น (ใส่พิกัดเอง)</option>';
 
 const invite = new URLSearchParams(location.search).get('invite');
-if (invite) document.querySelector('#invite').value = invite;
+if (invite && /[A-Za-z0-9]{4,}/.test(invite) && !/[<>]/.test(invite)) document.querySelector('#invite').value = invite.trim();
 
 accuracy.addEventListener('change', () => { timeField.hidden = accuracy.value === 'unknown'; });
 place.addEventListener('change', () => { otherPlace.hidden = place.value !== 'other'; });

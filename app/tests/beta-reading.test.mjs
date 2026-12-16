@@ -44,7 +44,9 @@ test('upright-only keeps the same cards as the original shuffle for a seed', () 
 
 test('invite codes are checked case-insensitively and reject unknown codes', () => {
   assert.equal(checkInvite('ANDAO-BETA', ENV), true);
+  for (const typed of ['andao alpha', ' ANDAO-ALPHA ', 'ANDA0-ALPHA', 'alpha', 'ANDAOALPHA']) assert.equal(checkInvite(typed, ENV), true, typed);
   assert.throws(() => checkInvite('nope', ENV), AccessDeniedError);
+  assert.throws(() => checkInvite('ANDAO-', ENV), AccessDeniedError);
   assert.throws(() => checkInvite('', ENV), AccessDeniedError);
   assert.throws(() => checkInvite('ANDAO-ALPHA', {}), (error) => error.statusCode === 503);
 });
