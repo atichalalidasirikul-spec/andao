@@ -6,7 +6,7 @@ import { calculateWesternChart } from './engines/western.mjs';
 import { calculateThaiChart } from './engines/thai.mjs';
 import { drawTarot } from './engines/tarot.mjs';
 import { readStatus } from './vercel-api.mjs';
-import { createReading, viewReading } from './reading/service.mjs';
+import { createReading, viewReading, writeFullReading } from './reading/service.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const publicDir = join(here, '../public');
@@ -45,6 +45,7 @@ const server = createServer(async (req, res) => {
   if (req.method === 'POST' && url.pathname === '/api/engines/thai/chart') return handleEngineRoute(req, res, calculateThaiChart);
   if (req.method === 'POST' && url.pathname === '/api/readings') return handleEngineRoute(req, res, (input) => createReading(input));
   if (req.method === 'POST' && url.pathname === '/api/reading-view') return handleEngineRoute(req, res, (input) => viewReading(input));
+  if (req.method === 'POST' && url.pathname === '/api/reading-write') return handleEngineRoute(req, res, (input) => writeFullReading(input));
 
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Method not allowed' });
   const requested = normalize(decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)).replace(/^([.][.][/\\])+/, '');

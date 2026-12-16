@@ -55,3 +55,48 @@ test('writeReading rejects a reading missing months or sections, and refusals', 
   await assert.rejects(() => writeReading({}, { env: {}, client: fakeClient({ sections: goodSections }, 'refusal') }), { statusCode: 503 });
   await assert.rejects(() => writeReading({}, { env: {} }), { statusCode: 503 });
 });
+
+import { createReading, viewReading, writeFullReading, yearAheadFor } from '../server/reading/service.mjs';
+
+function memoryBackend() {
+  const files = new Map();
+  return {
+    files,
+    async get(path) { return files.get(path) ?? null; },
+    async put(path, text) { if (files.has(path)) throw new Error('exists'); files.set(path, text); },
+  };
+}
+
+const ENV = { ANDAO_INVITE_CODES: 'ANDAO-ALPHA', ANDAO_READING_SECRET: 'test-secret-that-is-long-enough-1234567890', ANTHROPIC_API_KEY: 'x', BLOB_STORE_ID: 'store' };
+
+test('readings made in Nov or Dec look ahead to next year', () => {
+  assert.equal(yearAheadFor('2026-12-16T00:00:00Z'), 2027);
+  assert.equal(yearAheadFor('2027-03-01T00:00:00Z'), 2027);
+});
+
+test('a full reading is written once, saved encrypted, and shown on reopen', async () => {
+  const { token, writer } = await createReading({ inviteCode: 'ANDAO-ALPHA', consent: true, birthDate: '1975-08-16', birthTime: '19:03', birthTimeAccuracy: 'exact', placeId: 'bangkok' }, ENV, new Date('2026-12-16T10:00:00Z'));
+  assert.equal(writer, 'available');
+  const backend = memoryBackend();
+  const client = fakeClient({ sections: goodSections });
+  const first = await writeFullReading({ token }, ENV, { backend, client });
+  assert.equal(first.written.yearBE, 2570);
+  assert.equal(backend.files.size, 1);
+  assert.ok(![...backend.files.values()][0].includes('ข้อความ'), 'stored text is encrypted');
+  const again = await writeFullReading({ token }, ENV, { backend, client });
+  assert.equal(client.calls.length, 1, 'second call reuses the saved reading');
+  assert.deepEqual(again.written.sections, first.written.sections);
+  const view = await viewReading({ token }, ENV, { backend });
+  assert.equal(view.writer, 'ready');
+  assert.equal(view.written.sections.length, SECTION_IDS.length);
+  assert.ok(!('charts' in view.reading));
+});
+
+test('without the key or store the page keeps the current reading', async () => {
+  const env = { ANDAO_INVITE_CODES: 'ANDAO-ALPHA', ANDAO_READING_SECRET: ENV.ANDAO_READING_SECRET };
+  const { token, writer } = await createReading({ inviteCode: 'ANDAO-ALPHA', consent: true, birthDate: '1975-08-16', birthTime: '19:03', birthTimeAccuracy: 'exact', placeId: 'bangkok' }, env);
+  assert.equal(writer, 'not_configured');
+  const view = await viewReading({ token }, env);
+  assert.equal(view.written, null);
+  await assert.rejects(() => writeFullReading({ token }, env), { statusCode: 503 });
+});

@@ -20,6 +20,36 @@ function render(reading) {
   $('provenance').hidden = false;
 }
 
+function renderWritten(reading, written) {
+  $('reading-sub').textContent = `คำอ่านฉบับเต็ม · ดวงปี ${written.yearBE} · หัวข้อ${reading.focusLabel} · สร้างเมื่อ ${thaiDate(reading.createdAt)}`;
+  $('reading-body').innerHTML = written.sections.map((section) => `
+    <section class="reading-section" id="sec-${esc(section.id)}">
+      <h2>${esc(section.title)}</h2>
+      ${section.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+      ${section.bullets.length ? `<ul>${section.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    </section>`).join('') + `
+    <section class="reading-section is-provisional" id="sec-note">
+      <p>ตำแหน่งดาว ช่วงเวลา และไพ่ทั้งหมดมาจากการคำนวณของ AnDao ส่วนถ้อยคำเรียบเรียงโดย AI คำอ่านนี้มีไว้เพื่อการสะท้อนตนเองและความบันเทิง ไม่ใช่คำทำนายที่แน่นอน การตัดสินใจทุกอย่างเป็นของคุณ ส่วนโหราศาสตร์ไทยยังอยู่ระหว่างตรวจสอบ</p>
+    </section>`;
+  $('provenance-body').textContent = JSON.stringify({ readingId: reading.readingId, writer: written.writerVersion, model: written.model, year: written.year, ...reading.provenance }, null, 2);
+}
+
+async function writeFull(reading) {
+  const note = document.createElement('p');
+  note.className = 'reading-writing';
+  note.setAttribute('aria-live', 'polite');
+  note.textContent = 'กำลังเขียนคำอ่านฉบับเต็มสำหรับคุณโดยเฉพาะ ใช้เวลาราว 1–2 นาที ระหว่างนี้อ่านภาพรวมด้านล่างไปก่อนได้';
+  $('reading-body').prepend(note);
+  try {
+    const response = await fetch('/api/reading-write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    renderWritten(reading, result.written);
+  } catch {
+    note.textContent = 'ยังเขียนคำอ่านฉบับเต็มไม่สำเร็จ ลองเปิดลิงก์นี้ใหม่ภายหลัง ระหว่างนี้ดูภาพรวมด้านล่างได้';
+  }
+}
+
 async function load() {
   if (!token) {
     $('reading-sub').textContent = 'ไม่พบลิงก์คำอ่าน กรุณาเปิดจากลิงก์ที่ได้รับ';
@@ -30,6 +60,8 @@ async function load() {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'เปิดคำอ่านไม่สำเร็จ');
     render(result.reading);
+    if (result.written) renderWritten(result.reading, result.written);
+    else if (result.writer === 'available') writeFull(result.reading);
   } catch (error) {
     $('reading-sub').textContent = error.message || 'ติดต่อระบบไม่ได้ ลองใหม่อีกครั้ง';
   }

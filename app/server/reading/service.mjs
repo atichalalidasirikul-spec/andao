@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { EngineInputError, parseBirthInput, validateCoordinates } from '../engines/common.mjs';
+import { EngineInputError, EngineUnavailableError, parseBirthInput, validateCoordinates } from '../engines/common.mjs';
 import { calculateWesternChart } from '../engines/western.mjs';
 import { calculateThaiChart } from '../engines/thai.mjs';
 import { drawTarotFromSeed, TAROT_DEFAULT_ORIENTATION_MODE } from '../engines/tarot.mjs';
@@ -7,6 +7,10 @@ import { findBirthPlace } from '../../public/places.mjs';
 import { checkInvite } from './access.mjs';
 import { openReading, sealReading } from './token.mjs';
 import { buildOverview } from './overview.mjs';
+import { calculateYearTransits } from '../engines/transits.mjs';
+import { thaiExtras } from './thai-extras.mjs';
+import { buildReadingFacts, writeReading, writerConfigured } from './writer.mjs';
+import { loadWritten, saveWritten, storeConfigured } from './store.mjs';
 
 export const READING_PRODUCT = 'BETA_NATAL_OVERVIEW_V1';
 export const CONSENT_VERSION = 'BETA_CONSENT_TH_2026_12_16';
@@ -45,6 +49,7 @@ export async function composeReading(payload) {
   const tarot = drawTarotFromSeed({ focus: payload.focus, orientationMode: payload.tarotOrientationMode, seed: payload.tarotSeed, drawId: payload.readingId, drawnAt: payload.createdAt });
   const overview = buildOverview({ name: payload.name, focus: payload.focus, place: payload.placeLabel, western, thai, tarot });
   return {
+    charts: { western, thai, tarot },
     product: READING_PRODUCT,
     readingId: payload.readingId,
     createdAt: payload.createdAt,
@@ -90,10 +95,53 @@ export async function createReading(input, env = process.env, now = new Date()) 
   };
   const reading = await composeReading(payload); // fails before a link is issued if the charts cannot be made
   const token = sealReading(payload, env.ANDAO_READING_SECRET);
-  return { token, path: `/reading.html#r=${token}`, reading };
+  return { token, path: `/reading.html#r=${token}`, reading: publicReading(reading), writer: writerState(env) };
 }
 
-export async function viewReading(input, env = process.env) {
+function publicReading(composed) {
+  const { charts, ...reading } = composed;
+  return reading;
+}
+
+// Readings made in November or December look ahead to the next year.
+export function yearAheadFor(createdAt) {
+  const created = new Date(createdAt);
+  return created.getUTCMonth() >= 10 ? created.getUTCFullYear() + 1 : created.getUTCFullYear();
+}
+
+export function writerState(env = process.env) {
+  return writerConfigured(env) && storeConfigured(env) ? 'available' : 'not_configured';
+}
+
+export async function viewReading(input, env = process.env, deps = {}) {
   const payload = openReading(input?.token, env.ANDAO_READING_SECRET);
-  return { reading: await composeReading(payload) };
+  const reading = publicReading(await composeReading(payload));
+  let written = null;
+  if (storeConfigured(env)) written = await loadWritten(payload.readingId, { env, ...deps }).catch(() => null);
+  return { reading, written, writer: written ? 'ready' : writerState(env) };
+}
+
+// Writes the full Claude reading once per link and keeps it.
+export async function writeFullReading(input, env = process.env, deps = {}) {
+  const payload = openReading(input?.token, env.ANDAO_READING_SECRET);
+  if (writerState(env) !== 'available' && !deps.client) {
+    throw new EngineUnavailableError('ระบบเขียนคำอ่านฉบับเต็มยังไม่เปิดใช้งาน');
+  }
+  const existing = await loadWritten(payload.readingId, { env, ...deps });
+  if (existing) return { written: existing, writer: 'ready' };
+  const composed = await composeReading(payload);
+  const { western, thai, tarot } = composed.charts;
+  const year = yearAheadFor(payload.createdAt);
+  const transits = await calculateYearTransits({ western, year });
+  const facts = buildReadingFacts({
+    name: payload.name,
+    focusLabel: tarot.focusLabel,
+    year,
+    ageThatYear: year - Number(payload.birthDate.slice(0, 4)),
+    western, thai, tarot, transits,
+    extras: thaiExtras({ birthDate: payload.birthDate, birthTime: payload.birthTime }),
+  });
+  const result = await writeReading(facts, { env, client: deps.client });
+  const written = { ...result, year, yearBE: year + 543, writtenAt: new Date().toISOString() };
+  return { written: await saveWritten(payload.readingId, written, { env, ...deps }), writer: 'ready' };
 }
