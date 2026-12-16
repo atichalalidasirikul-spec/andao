@@ -25,7 +25,29 @@ export function openWritten(text, secret) {
 }
 
 export function storeConfigured(env = process.env) {
-  return Boolean(env.BLOB_READ_WRITE_TOKEN || env.BLOB_STORE_ID);
+  return Boolean(env.ANDAO_LOCAL_STORE || env.BLOB_READ_WRITE_TOKEN || env.BLOB_STORE_ID);
+}
+
+// For trying the app on your own computer: saves readings as files in a folder.
+export function localFileBackend(dir) {
+  return {
+    async get(path) {
+      const { readFile } = await import('node:fs/promises');
+      const { join } = await import('node:path');
+      try { return await readFile(join(dir, path), 'utf8'); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+    },
+    async put(path, text) {
+      const { mkdir, writeFile } = await import('node:fs/promises');
+      const { dirname, join } = await import('node:path');
+      const file = join(dir, path);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, text, { flag: 'wx' });
+    },
+  };
+}
+
+function defaultBackend(env) {
+  return env.ANDAO_LOCAL_STORE ? localFileBackend(env.ANDAO_LOCAL_STORE) : vercelBlobBackend();
 }
 
 function pathFor(readingId) {
@@ -49,7 +71,7 @@ export function vercelBlobBackend() {
   };
 }
 
-export async function loadWritten(readingId, { env = process.env, backend = vercelBlobBackend() } = {}) {
+export async function loadWritten(readingId, { env = process.env, backend = defaultBackend(env) } = {}) {
   let text;
   try {
     text = await backend.get(pathFor(readingId));
@@ -61,7 +83,7 @@ export async function loadWritten(readingId, { env = process.env, backend = verc
 }
 
 // Returns what is stored after the call: ours, or the copy another request saved first.
-export async function saveWritten(readingId, data, { env = process.env, backend = vercelBlobBackend() } = {}) {
+export async function saveWritten(readingId, data, { env = process.env, backend = defaultBackend(env) } = {}) {
   try {
     await backend.put(pathFor(readingId), sealWritten(data, env.ANDAO_READING_SECRET));
     return data;

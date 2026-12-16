@@ -45,7 +45,7 @@ export async function readStatus() {
       tarotOrientation: 'upright_only',
       state: !swissReady ? 'dependency_required' : missing.length ? 'setup_required' : 'ready',
       setupMissing: missing,
-      fullReadingWriter: process.env.ANTHROPIC_API_KEY && (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) ? 'available' : 'not_configured',
+      fullReadingWriter: process.env.ANTHROPIC_API_KEY && (process.env.ANDAO_LOCAL_STORE || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) ? 'available' : 'not_configured',
     },
     channels: {
       line: { state: process.env.LINE_CHANNEL_ACCESS_TOKEN ? 'configured' : 'not_configured' },

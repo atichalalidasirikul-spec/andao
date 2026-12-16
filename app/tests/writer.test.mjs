@@ -100,3 +100,16 @@ test('without the key or store the page keeps the current reading', async () => 
   assert.equal(view.written, null);
   await assert.rejects(() => writeFullReading({ token }, env), { statusCode: 503 });
 });
+
+import { localFileBackend } from '../server/reading/store.mjs';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join as joinPath } from 'node:path';
+
+test('the local file store saves once and reads back', async () => {
+  const backend = localFileBackend(mkdtempSync(joinPath(tmpdir(), 'andao-')));
+  await backend.put('readings/x.bin', 'abc');
+  assert.equal(await backend.get('readings/x.bin'), 'abc');
+  assert.equal(await backend.get('readings/missing.bin'), null);
+  await assert.rejects(() => backend.put('readings/x.bin', 'def'));
+});
