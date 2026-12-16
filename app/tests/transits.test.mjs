@@ -15,6 +15,8 @@ test('year transits find Jupiter over the natal Sun and the 2027 retrogrades', a
   assert.deepEqual(result.ingresses.find((i) => i.body === 'Jupiter').signs.map((s) => s.sign), ['Leo', 'Virgo']);
   assert.deepEqual(result.houses.find((h) => h.body === 'Saturn').houses.map((h) => h.house), [2]);
   assert.equal(result.months.length, 12);
+  assert.ok(result.months.every((m) => m.tone >= -3 && m.tone <= 3));
+  assert.ok(result.months[0].tone > 0, 'January 2027: Jupiter reaches the natal Sun');
   assert.ok(result.months[1].aspects.some((a) => a.transiting === 'Jupiter' && a.natalPoint === 'Sun'));
 });
 

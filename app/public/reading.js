@@ -20,13 +20,29 @@ function render(reading) {
   $('provenance').hidden = false;
 }
 
+const MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+function yearGraph(written) {
+  if (!Array.isArray(written.monthTones) || written.monthTones.length !== 12) return '';
+  const bars = written.monthTones.map((tone, i) => {
+    const height = Math.round(Math.abs(tone) / 3 * 46) + 4;
+    const kind = tone > 0 ? 'up' : tone < 0 ? 'down' : 'flat';
+    return `<div class="yg-col"><div class="yg-half yg-top">${tone > 0 ? `<span class="yg-bar ${kind}" style="height:${height}px"></span>` : ''}</div><div class="yg-half yg-bottom">${tone < 0 ? `<span class="yg-bar ${kind}" style="height:${height}px"></span>` : tone === 0 ? '<span class="yg-bar flat"></span>' : ''}</div><span class="yg-label">${MONTHS_SHORT[i]}</span></div>`;
+  }).join('');
+  return `<section class="reading-section year-graph" aria-label="ภาพรวมรายเดือนปี ${esc(written.yearBE)}">
+    <h2>ดวงปี ${esc(written.yearBE)} แบบเห็นในภาพเดียว</h2>
+    <div class="yg">${bars}</div>
+    <p class="yg-note">แท่งขึ้นคือเดือนที่ดาวเกื้อหนุน แท่งลงคือเดือนที่ควรวางแผนให้รอบคอบ คำนวณจากตำแหน่งดาวจริงเทียบกับดวงกำเนิดของคุณ</p>
+  </section>`;
+}
+
 function renderWritten(reading, written) {
   $('reading-sub').textContent = `คำอ่านฉบับเต็ม · ดวงปี ${written.yearBE} · หัวข้อ${reading.focusLabel} · สร้างเมื่อ ${thaiDate(reading.createdAt)}`;
-  $('reading-body').innerHTML = written.sections.map((section) => `
-    <section class="reading-section" id="sec-${esc(section.id)}">
+  $('reading-body').innerHTML = yearGraph(written) + written.sections.map((section) => `
+    <section class="reading-section${section.id === 'verse' ? ' verse' : ''}" id="sec-${esc(section.id)}">
       <h2>${esc(section.title)}</h2>
       ${section.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
-      ${section.bullets.length ? `<ul>${section.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${section.id === 'verse' ? `<p class="verse-lines">${section.bullets.map(esc).join('<br>')}</p>` : section.bullets.length ? `<ul>${section.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
     </section>`).join('') + `
     <section class="reading-section is-provisional" id="sec-note">
       <p>ตำแหน่งดาว ช่วงเวลา และไพ่ทั้งหมดมาจากการคำนวณของ AnDao ส่วนถ้อยคำเรียบเรียงโดย AI คำอ่านนี้มีไว้เพื่อการสะท้อนตนเองและความบันเทิง ไม่ใช่คำทำนายที่แน่นอน การตัดสินใจทุกอย่างเป็นของคุณ ส่วนโหราศาสตร์ไทยยังอยู่ระหว่างตรวจสอบ</p>

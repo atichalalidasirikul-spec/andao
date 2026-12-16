@@ -45,6 +45,23 @@ function monthsBetween(startIso, endIso) {
   return months;
 }
 
+// A simple, explainable month score for the year-at-a-glance graph: supportive
+// contacts from Jupiter and Saturn's easy aspects lift it, hard contacts from
+// Saturn, Mars and the outer planets and retrogrades lower it. 0 = neutral.
+const HARD = new Set(['square', 'opposition']);
+const EASY = new Set(['trine', 'sextile']);
+export function monthTone(active, retro) {
+  let score = 0;
+  for (const a of active) {
+    if (a.transiting === 'Jupiter') score += HARD.has(a.aspect) ? 0.5 : 2;
+    else if (a.transiting === 'Saturn') score += EASY.has(a.aspect) ? 1 : -1.5;
+    else if (a.transiting === 'Mars') score += a.aspect === 'conjunction' ? -0.5 : -1;
+    else score += EASY.has(a.aspect) ? 0.5 : -1;
+  }
+  score -= retro.length * 0.5;
+  return Math.max(-3, Math.min(3, Math.round(score * 2) / 2));
+}
+
 export async function calculateYearTransits({ western, year }) {
   // Without a birth time we still know most planets, but not the Moon, houses or angles.
   if (!western?.positions) throw new EngineInputError('ต้องมีดวงกำเนิดก่อนคำนวณดวงรายปี');
@@ -135,8 +152,11 @@ export async function calculateYearTransits({ western, year }) {
 
   const months = Array.from({ length: 12 }, (_, index) => {
     const month = index + 1;
+    const active = aspects.filter((a) => a.months.includes(month));
+    const retro = retrogrades.filter((r) => r.months.includes(month));
     return {
       month,
+      tone: monthTone(active, retro),
       aspects: aspects.filter((a) => a.months.includes(month)).map(({ transiting, aspect, natalPoint, exactDate, minOrb }) => ({ transiting, aspect, natalPoint, exactDate, minOrb })),
       retrogrades: retrogrades.filter((r) => r.months.includes(month)).map(({ body, from, to }) => ({ body, from, to })),
     };

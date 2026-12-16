@@ -18,7 +18,7 @@ const BODY_TH = {
 };
 const ASPECT_TH = { conjunction: 'กุมกัน (ทับ)', sextile: 'มุมหกสิบ (เกื้อหนุนเบา)', square: 'มุมฉาก (ตึง)', trine: 'มุมตรีโกณ (เกื้อหนุน)', opposition: 'มุมตรงข้าม (ดึงกัน)' };
 
-export const SECTION_IDS = ['personality', 'year', 'love', 'work_money', 'wellbeing', 'months', 'lucky', 'tarot', 'closing'];
+export const SECTION_IDS = ['verse', 'personality', 'year', 'love', 'work_money', 'wellbeing', 'months', 'lucky', 'tarot', 'closing'];
 
 const SECTION_SCHEMA = {
   type: 'object',
@@ -55,7 +55,8 @@ Ground rules:
 - The Thai sidereal chart is provisional in this beta: mention it only where it adds something, and never contradict the Western reading with it.
 - This is reflection and entertainment, not a prediction of fate; the closing section reminds the reader gently that choices are theirs.
 
-Return JSON matching the schema. Write all nine sections in this order:
+Return JSON matching the schema. Write all ten sections in this order:
+verse (a short Thai กลอนสุภาพ of 4 to 8 lines that captures this person's year ahead; each line is one bullet, no paragraphs; it must match the transit facts, no promises),
 personality (who they are: Sun, Moon, Ascendant, strongest aspects; 3 to 5 paragraphs),
 year (the year ahead overview using the transit facts; 2 to 3 paragraphs),
 love (paragraphs plus bullets with the best and the more sensitive months),
@@ -64,7 +65,9 @@ wellbeing (gentle habits; 1 to 2 paragraphs plus 3 to 4 bullets),
 months (one bullet per month of the year, January to December, each starting with the Thai month name and a colon),
 lucky (bullets: colour, day, number from the Thai tradition facts, plus one simple merit-making or kindness idea),
 tarot (the three cards as a short story for the reader's focus),
-closing (a warm 1 to 2 paragraph send-off).`;
+closing (a warm 1 to 2 paragraph send-off that ends with a short traditional-style Thai blessing).
+
+The month guide should agree with each month's tone score (from -3 tense to +3 supportive) in the facts.`;
 
 function signTh(sign) {
   return SIGN_TH[sign] || sign;
@@ -122,6 +125,7 @@ export function buildReadingFacts({ name, focusLabel, year, ageThatYear, western
       retrogrades: transits.retrogrades.map((r) => ({ planet: BODY_TH[r.body], from: r.from, to: r.to })),
       byMonth: transits.months.map((m) => ({
         month: monthTh(m.month),
+        tone: m.tone,
         events: m.aspects.map((a) => `${BODY_TH[a.transiting]} ${ASPECT_TH[a.aspect]} ${BODY_TH[a.natalPoint]}เดิม (แม่นที่สุด ${a.exactDate})`),
         retrograde: m.retrogrades.map((r) => `${BODY_TH[r.body]}ถอยหลัง ${r.from} ถึง ${r.to}`),
       })),

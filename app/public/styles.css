@@ -358,3 +358,15 @@ img { max-width: 100%; }
 .reading-writing { padding: 14px 16px; border-radius: 12px; background: rgba(237, 190, 85, 0.12); }
 .reading-section ul { margin: 0.5em 0 0; padding-left: 1.2em; }
 .reading-section li { margin: 0.35em 0; line-height: 1.7; }
+.yg { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+.yg-col { display: flex; flex-direction: column; align-items: center; }
+.yg-half { height: 50px; width: 100%; display: flex; justify-content: center; }
+.yg-top { align-items: flex-end; border-bottom: 1px solid rgba(237, 190, 85, 0.5); }
+.yg-bottom { align-items: flex-start; }
+.yg-bar { width: 70%; max-width: 18px; border-radius: 3px; }
+.yg-bar.up { background: #EDBE55; }
+.yg-bar.down { background: rgba(160, 170, 220, 0.75); }
+.yg-bar.flat { height: 3px; background: rgba(237, 190, 85, 0.5); }
+.yg-label { font-size: 11px; margin-top: 4px; opacity: 0.8; }
+.yg-note { font-size: 13px; opacity: 0.8; }
+.verse .verse-lines { font-family: 'Noto Serif Thai', serif; line-height: 2; text-align: center; }

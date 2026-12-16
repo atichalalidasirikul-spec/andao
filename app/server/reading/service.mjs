@@ -142,6 +142,6 @@ export async function writeFullReading(input, env = process.env, deps = {}) {
     extras: thaiExtras({ birthDate: payload.birthDate, birthTime: payload.birthTime }),
   });
   const result = await writeReading(facts, { env, client: deps.client });
-  const written = { ...result, year, yearBE: year + 543, writtenAt: new Date().toISOString() };
+  const written = { ...result, year, yearBE: year + 543, monthTones: transits.months.map((m) => m.tone), writtenAt: new Date().toISOString() };
   return { written: await saveWritten(payload.readingId, written, { env, ...deps }), writer: 'ready' };
 }
