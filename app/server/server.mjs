@@ -12,7 +12,7 @@ const publicDir = join(here, '../public');
 const port = Number(process.env.PORT || 3000);
 
 const status = {
-  product: 'Nava',
+  product: 'AnDao',
   channels: {
     line: { state: process.env.LINE_CHANNEL_ACCESS_TOKEN ? 'configured' : 'not_configured' },
     voice: { state: process.env.ELEVENLABS_API_KEY ? 'configured' : 'not_configured' },
@@ -100,4 +100,4 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port, '127.0.0.1', () => console.log(`Nava listening on http://localhost:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`AnDao listening on http://localhost:${port}`));

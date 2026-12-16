@@ -1,4 +1,4 @@
-# Nava web app foundation
+# AnDao web app foundation
 
 Thai-first customer web experience for the astrology platform described in `../MD/Horoscope.md`.
 

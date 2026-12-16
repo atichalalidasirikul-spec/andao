@@ -34,7 +34,7 @@ export async function readStatus() {
     swissVersion = swiss.version?.() || '3.00.00';
   } catch { /* status returns explicit dependency state */ }
   return {
-    product: 'Nava',
+    product: 'AnDao',
     channels: {
       line: { state: process.env.LINE_CHANNEL_ACCESS_TOKEN ? 'configured' : 'not_configured' },
       voice: { state: process.env.ELEVENLABS_API_KEY ? 'configured' : 'not_configured' },
