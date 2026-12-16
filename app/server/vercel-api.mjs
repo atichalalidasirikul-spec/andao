@@ -33,8 +33,19 @@ export async function readStatus() {
     swissReady = true;
     swissVersion = swiss.version?.() || '3.00.00';
   } catch { /* status returns explicit dependency state */ }
+  const missing = [];
+  if (!process.env.ANDAO_INVITE_CODES) missing.push('ANDAO_INVITE_CODES');
+  if (!process.env.ANDAO_READING_SECRET || process.env.ANDAO_READING_SECRET.length < 32) missing.push('ANDAO_READING_SECRET');
   return {
     product: 'AnDao',
+    beta: {
+      mode: 'free_invite_only',
+      payments: 'not_offered_in_beta',
+      reading: 'natal_overview',
+      tarotOrientation: 'upright_only',
+      state: !swissReady ? 'dependency_required' : missing.length ? 'setup_required' : 'ready',
+      setupMissing: missing,
+    },
     channels: {
       line: { state: process.env.LINE_CHANNEL_ACCESS_TOKEN ? 'configured' : 'not_configured' },
       voice: { state: process.env.ELEVENLABS_API_KEY ? 'configured' : 'not_configured' },

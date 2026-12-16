@@ -96,10 +96,23 @@ function seededRandom(seedHex) {
   };
 }
 
+export const TAROT_ORIENTATION_MODES = ['upright_only', 'upright_and_reversed'];
+// Approved 31 Dec beta scope: upright cards only. Reversed meanings stay in the deck for a later release.
+export const TAROT_DEFAULT_ORIENTATION_MODE = 'upright_only';
+
 export function drawTarot(input = {}) {
   const focus = input.focus || 'general';
   if (!Object.hasOwn(FOCI, focus)) throw new EngineInputError('focus ต้องเป็น general, love, career หรือ finance');
-  const seed = randomBytes(32).toString('hex');
+  const orientationMode = input.orientationMode || TAROT_DEFAULT_ORIENTATION_MODE;
+  if (!TAROT_ORIENTATION_MODES.includes(orientationMode)) throw new EngineInputError('orientationMode ต้องเป็น upright_only หรือ upright_and_reversed');
+  return drawTarotFromSeed({ focus, orientationMode, seed: randomBytes(32).toString('hex'), drawId: randomUUID(), drawnAt: new Date().toISOString() });
+}
+
+// Deterministic: the same seed, focus and mode always give the same cards, so a saved reading can be shown again.
+export function drawTarotFromSeed({ focus = 'general', orientationMode = TAROT_DEFAULT_ORIENTATION_MODE, seed, drawId, drawnAt }) {
+  if (!Object.hasOwn(FOCI, focus)) throw new EngineInputError('focus ต้องเป็น general, love, career หรือ finance');
+  if (!TAROT_ORIENTATION_MODES.includes(orientationMode)) throw new EngineInputError('orientationMode ไม่รองรับ');
+  if (typeof seed !== 'string' || !/^[a-f0-9]{64}$/.test(seed)) throw new EngineInputError('seed ไม่ถูกต้อง');
   const randomInt = seededRandom(seed);
   const deck = [...TAROT_DECK];
   for (let index = deck.length - 1; index > 0; index -= 1) {
@@ -108,7 +121,7 @@ export function drawTarot(input = {}) {
   }
   const cards = POSITIONS.map((position, index) => {
     const card = deck[index];
-    const reversed = randomInt(2) === 1;
+    const reversed = orientationMode === 'upright_and_reversed' && randomInt(2) === 1;
     return {
       position: position.id,
       positionLabel: position.label,
@@ -130,14 +143,16 @@ export function drawTarot(input = {}) {
     focusLabel: FOCI[focus].label,
     spread: 'THREE_CARD_REFLECTION_V1',
     deckVersion: TAROT_DECK_VERSION,
+    orientationMode,
     cards,
     notice: 'ไพ่เป็นเครื่องมือสะท้อนความคิด ไม่ใช่การรับประกันเหตุการณ์ในอนาคต',
     audit: {
-      drawId: randomUUID(),
+      drawId: drawId || null,
       algorithm: 'NAVA_HMAC_SHA256_FISHER_YATES_V1',
+      orientationMode,
       seed,
       deckCardCount: deck.length,
-      drawnAt: new Date().toISOString(),
+      drawnAt: drawnAt || null,
     },
   };
 }

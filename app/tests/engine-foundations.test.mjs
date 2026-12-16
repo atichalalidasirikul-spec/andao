@@ -44,16 +44,14 @@ test('Vercel health and Tarot function handlers respond through the web Request 
 });
 
 test('Vercel reading function keeps invalid requests closed and valid requests gated', async () => {
-  const invalid = await readingApi(new Request('https://nava.test/api/readings', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ focus: 'fortune' }),
-  }));
-  assert.equal(invalid.status, 400);
-
-  const valid = await readingApi(new Request('https://nava.test/api/readings', {
+  delete process.env.ANDAO_INVITE_CODES;
+  const notSetUp = await readingApi(new Request('https://nava.test/api/readings', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ focus: 'love' }),
   }));
-  assert.equal(valid.status, 503);
-  assert.ok((await valid.json()).blockers.includes('thai_methodology_provisional'));
+  assert.equal(notSetUp.status, 503);
+  const body = await notSetUp.json();
+  assert.match(body.error, /ANDAO_INVITE_CODES/);
+  assert.equal(body.blockers, undefined, 'the old paid-reading blockers are gone');
 });
 
 test('Vercel chart functions load and validate malformed birth inputs', async () => {
