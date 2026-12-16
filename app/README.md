@@ -52,3 +52,14 @@ Install the pinned Swiss binding with `pnpm install --ignore-scripts` from this 
 4. Persist readings, Tarot draws, and provenance in Supabase.
 5. Add LINE webhook and asynchronous delivery after the correct project and account credentials are identified.
 6. Add ElevenLabs narration after Thai voice QA and usage limits are defined.
+
+## Free invited beta (31 Dec 2026)
+
+- `POST /api/readings` makes one natal overview reading (Western natal, Thai provisional, 3-card Tarot upright only) and returns a private link `/reading.html#r=<token>`. No payment.
+- `POST /api/reading-view` reopens a reading from its link.
+- Nothing is stored: the birth details and Tarot seed are encrypted (AES-256-GCM) inside the link, which expires after 90 days.
+- Required Vercel environment variables:
+  - `ANDAO_INVITE_CODES`: comma-separated invite codes (case-insensitive). A link `https://andao.vercel.app/?invite=CODE#start` pre-fills the code.
+  - `ANDAO_READING_SECRET`: at least 32 random characters. Changing it makes every existing reading link stop working.
+- `/api/status` reports `beta.state` (`ready` or `setup_required` with the missing variable names).
+- Consent wording and the Thai privacy notice (draft) are in `public/index.html` and `public/privacy.html`.

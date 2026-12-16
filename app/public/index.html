@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -26,7 +26,7 @@
     <nav class="nav-links" aria-label="เมนูหลัก">
       <a href="#approach">แนวทางของเรา</a><a href="#readings">บริการ</a><a href="#how">วิธีใช้งาน</a>
     </nav>
-    <a class="nav-cta" href="#readings">เริ่มอ่านดวง <span>↗</span></a>
+    <a class="nav-cta" href="#start">เริ่มอ่านดวง <span>↗</span></a>
   </header>
 
   <main id="top">
@@ -37,7 +37,7 @@
         <h1>เข้าใจจังหวะชีวิต<br>ในแบบที่เป็น<span class="serif-italic">คุณ</span></h1>
         <p class="hero-lede">ผสานโหราศาสตร์ไทย ดวงดาวตะวันตก และไพ่ทาโรต์<br class="desktop-break"> เพื่อมองเรื่องราวของคุณจากหลายมุมอย่างมีความหมาย</p>
         <div class="hero-actions"><a class="button button-light" href="#readings">เลือกคำอ่านของคุณ <span>↗</span></a><a class="text-link" href="#approach">รู้จักแนวทางของเรา <span>↓</span></a></div>
-        <div class="hero-price"><span class="price-spark">✳</span><span>เริ่มต้น</span><strong>฿199</strong><span>· อ่านส่วนตัว ส่งผ่าน LINE</span></div>
+        <div class="hero-price"><span class="price-spark">✳</span><span>ช่วงเบต้า</span><strong>ฟรี</strong><span>· เฉพาะผู้ได้รับเชิญ</span></div>
         <div class="hero-note"><span class="mini-stars">✦ ✧ ✦</span> การอ่านเฉพาะบุคคล · ภาษาไทย · เป็นส่วนตัว</div>
       </div>
       <div class="hero-art">
@@ -49,7 +49,7 @@
       <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 04</span></div>
     </section>
 
-    <section class="trust-strip" aria-label="จุดเด่น"><div><span class="strip-icon">◉</span> อ่านจากข้อมูลเกิดของคุณ</div><div><span class="strip-icon">✳</span> เชื่อมโยง 3 ศาสตร์เป็นภาพเดียว</div><div><span class="strip-icon">⌁</span> เลือกรับข้อความหรือเสียง</div><div><span class="strip-icon">♡</span> สะดวกผ่าน LINE</div></section>
+    <section class="trust-strip" aria-label="จุดเด่น"><div><span class="strip-icon">◉</span> อ่านจากข้อมูลเกิดของคุณ</div><div><span class="strip-icon">✳</span> เชื่อมโยง 3 ศาสตร์เป็นภาพเดียว</div><div><span class="strip-icon">⌁</span> อ่านบนเว็บได้ทุกเมื่อ</div><div><span class="strip-icon">♡</span> ส่งลิงก์คำอ่านเข้า LINE</div></section>
 
     <section class="section approach" id="approach">
       <div class="section-kicker">A THOUGHTFUL WAY TO READ YOUR SKY <span>✳</span></div>
@@ -66,26 +66,38 @@
     <section class="section readings" id="readings">
       <div class="readings-head"><div><div class="section-kicker">YOUR NEXT CHAPTER <span>✳</span></div><h2>เลือกวิธีที่ใช่<br><span class="serif-italic ink">สำหรับคุณ</span></h2></div><p>เริ่มจากเรื่องที่อยู่ในใจ<br>แล้วเลือกวิธีรับคำอ่านที่สะดวก</p></div>
       <div class="package-grid">
-        <article class="package-card"><div class="package-top"><span class="package-tag">READ · 01</span><span class="package-icon">▤</span></div><h3>อ่านแบบข้อความ</h3><p>คำอ่านส่วนบุคคล ส่งตรงถึง LINE พร้อมเก็บไว้อ่านซ้ำได้</p><div class="package-price">฿199 <small>/ ครั้ง</small></div><ul><li>พื้นดวงจาก 3 ศาสตร์</li><li>เลือกหัวข้อที่อยากรู้</li><li>สรุปประเด็นและแนวทางคิดต่อ</li></ul><a class="button button-dark package-button" href="#start" data-focus="general">เลือกอ่านแบบข้อความ <span>↗</span></a></article>
-        <article class="package-card package-featured"><div class="featured-label">MOST PERSONAL</div><div class="package-top"><span class="package-tag">LISTEN · 02</span><span class="package-icon">◖)))</span></div><h3>ฟังคำอ่านเสียง</h3><p>รับทั้งรายงานข้อความและเสียงบรรยายภาษาไทย ฟังได้ทุกที่</p><div class="package-price">฿399 <small>/ ครั้ง</small></div><ul><li>รวมทุกอย่างในแพ็กเกจข้อความ</li><li>เสียงบรรยายเฉพาะบุคคล</li><li>ความยาวไม่เกิน 20 นาที</li></ul><a class="button button-light package-button" href="#start" data-focus="general">เลือกฟังคำอ่าน <span>↗</span></a></article>
+        <article class="package-card"><div class="package-top"><span class="package-tag">READ · 01</span><span class="package-icon">▤</span></div><h3>คำอ่านภาพรวมดวงกำเนิด</h3><p>คำอ่านส่วนบุคคลบนเว็บ ส่งลิงก์เข้า LINE เก็บไว้อ่านซ้ำได้</p><div class="package-price">ฟรี <small>/ ช่วงเบต้า</small></div><ul><li>ดวงกำเนิดตะวันตก และดวงไทย (ฉบับทดลอง)</li><li>ไพ่ทาโรต์ 3 ใบตามหัวข้อที่เลือก</li><li>สรุปประเด็นและแนวทางคิดต่อ</li></ul><a class="button button-dark package-button" href="#start" data-focus="general">เริ่มคำอ่านของฉัน <span>↗</span></a></article>
+        <article class="package-card package-featured"><div class="featured-label">AFTER BETA</div><div class="package-top"><span class="package-tag">LISTEN · 02</span><span class="package-icon">◖)))</span></div><h3>ฟังคำอ่านเสียง</h3><p>รับทั้งรายงานข้อความและเสียงบรรยายภาษาไทย ฟังได้ทุกที่</p><div class="package-price package-price-label">หลังช่วงเบต้า</div><ul><li>รวมทุกอย่างในคำอ่านข้อความ</li><li>เสียงบรรยายเฉพาะบุคคล</li><li>ยังไม่เปิดในช่วงเบต้า</li></ul><span class="button button-outline package-button disabled-button">เร็ว ๆ นี้</span></article>
         <article class="package-card"><div class="package-top"><span class="package-tag">TALK · 03</span><span class="package-icon">⌁</span></div><h3>ปรึกษาด้วยเสียง</h3><p>สนทนาต่อกับ AI astrologer เพื่อสำรวจคำถามเพิ่มเติม</p><div class="package-price package-price-label">เร็ว ๆ นี้</div><ul><li>สนทนาโต้ตอบด้วยเสียง</li><li>ควบคุมเวลาใช้งานได้</li><li>รับสรุปหลังจบการสนทนา</li></ul><span class="button button-outline package-button disabled-button">แจ้งเมื่อเปิดให้บริการ</span></article>
       </div>
       <div class="status-note"><span class="live-dot"></span> <span id="readiness-copy">กำลังตรวจสอบความพร้อมของระบบอ่านดวง…</span></div>
     </section>
 
     <section class="section start-section" id="start">
-      <div class="start-copy"><div class="section-kicker">A GOOD PLACE TO BEGIN <span>✳</span></div><h2>คำถามไหน<br>อยู่ในใจคุณ<span class="serif-italic ink">วันนี้?</span></h2><p>เลือกหัวข้อที่อยากสำรวจไว้ก่อนได้<br>ระบบจะเปิดให้ส่งคำอ่านเมื่อการตรวจสอบพร้อมครบถ้วน</p><div class="privacy-note"><span>◈</span> ข้อมูลวันเกิดเป็นข้อมูลส่วนตัว ใช้เพื่อจัดทำคำอ่านของคุณเท่านั้น</div></div>
-      <form class="start-form" id="reading-form">
+      <div class="start-copy"><div class="section-kicker">FREE INVITED BETA <span>✳</span></div><h2>คำถามไหน<br>อยู่ในใจคุณ<span class="serif-italic ink">วันนี้?</span></h2><p>ช่วงเบต้าเปิดฟรีสำหรับผู้ได้รับเชิญ<br>กรอกรหัสเชิญและข้อมูลเกิด แล้วรับคำอ่านภาพรวมของคุณบนเว็บ</p><div class="privacy-note"><span>◈</span> เราไม่เก็บข้อมูลวันเกิดไว้ในฐานข้อมูล ข้อมูลถูกเข้ารหัสไว้ในลิงก์คำอ่านของคุณเท่านั้น <a href="privacy.html">อ่านประกาศความเป็นส่วนตัว</a></div></div>
+      <form class="start-form" id="reading-form" novalidate>
+        <label for="invite">รหัสเชิญ</label><input id="invite" name="inviteCode" autocomplete="off" autocapitalize="characters" required>
+        <label for="name">ชื่อเล่น <small>(ไม่บังคับ)</small></label><input id="name" name="name" maxlength="40" autocomplete="nickname">
         <label for="focus">ฉันอยากสำรวจเรื่อง</label>
         <select id="focus" name="focus"><option value="general">ภาพรวมชีวิต</option><option value="love">ความรักและความสัมพันธ์</option><option value="career">งานและธุรกิจ</option><option value="finance">การเงิน</option></select>
-        <label for="birth-date">วันเกิด</label><input id="birth-date" name="birthDate" type="date" autocomplete="bday">
-        <button class="button button-dark submit-button" type="submit">ตรวจสอบความพร้อม <span>↗</span></button>
-        <p class="form-message" id="form-message" aria-live="polite">การส่งคำอ่านยังไม่เปิด ระบบจะแจ้งสถานะให้ทราบตรงนี้</p>
+        <label for="birth-date">วันเกิด</label><input id="birth-date" name="birthDate" type="date" min="1900-01-01" max="2026-12-31" autocomplete="bday" required>
+        <label for="accuracy">เวลาเกิด</label>
+        <select id="accuracy" name="birthTimeAccuracy"><option value="exact">ทราบเวลาแน่นอน</option><option value="family_reported">ครอบครัวบอกเล่า</option><option value="approximate">ประมาณเอา</option><option value="unknown">ไม่ทราบเวลาเกิด</option></select>
+        <div id="time-field"><label for="birth-time">เวลาเกิด (นาฬิกา 24 ชั่วโมง)</label><input id="birth-time" name="birthTime" type="time"></div>
+        <label for="place">จังหวัดหรือเมืองที่เกิด</label><select id="place" name="placeId"></select>
+        <div id="other-place" class="other-place" hidden>
+          <p class="field-help">ใส่พิกัดและเขตเวลาของสถานที่เกิด (เช่น 13.7563, 100.5018, Asia/Bangkok)</p>
+          <div class="field-row"><div><label for="lat">ละติจูด</label><input id="lat" name="latitude" inputmode="decimal"></div><div><label for="lon">ลองจิจูด</label><input id="lon" name="longitude" inputmode="decimal"></div></div>
+          <label for="tz">เขตเวลา (IANA)</label><input id="tz" name="timeZone" value="Asia/Bangkok">
+        </div>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" required> <span>ฉันมีอายุ 20 ปีขึ้นไป และยินยอมให้ AnDao ใช้ข้อมูลวันเกิด เวลาเกิด และสถานที่เกิดของฉันเพื่อจัดทำคำอ่านนี้ ตาม<a href="privacy.html" target="_blank" rel="noopener">ประกาศความเป็นส่วนตัว</a> และเข้าใจว่าคำอ่านเป็นมุมมองเพื่อสะท้อนความคิด ไม่ใช่การรับประกันเหตุการณ์</span></label>
+        <button class="button button-dark submit-button" type="submit">สร้างคำอ่านของฉัน <span>↗</span></button>
+        <p class="form-message" id="form-message" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="how-section" id="how"><div class="section-kicker">SIMPLE, CLEAR, PERSONAL <span>✳</span></div><h2>จากข้อมูลเกิด<br>สู่ภาพที่เชื่อมโยงกัน</h2><div class="steps"><div><span>01</span><h3>บอกข้อมูลของคุณ</h3><p>กรอกข้อมูลเกิดและเลือกประเด็นที่สนใจ</p></div><div><span>02</span><h3>คำนวณและอ่านแยกศาสตร์</h3><p>ระบบเตรียมข้อมูลดวงและไพ่ตามหลักเกณฑ์ที่ตรวจสอบได้</p></div><div><span>03</span><h3>เชื่อมโยงเป็นคำอ่านเดียว</h3><p>สรุปสิ่งที่สนับสนุน ขัดแย้ง และนำไปคิดต่อได้</p></div><div><span>04</span><h3>รับผ่าน LINE</h3><p>อ่านข้อความ ฟังเสียง หรือกลับมาคุยต่อเมื่อเปิดให้บริการ</p></div></div></section>
+    <section class="how-section" id="how"><div class="section-kicker">SIMPLE, CLEAR, PERSONAL <span>✳</span></div><h2>จากข้อมูลเกิด<br>สู่ภาพที่เชื่อมโยงกัน</h2><div class="steps"><div><span>01</span><h3>บอกข้อมูลของคุณ</h3><p>กรอกข้อมูลเกิดและเลือกประเด็นที่สนใจ</p></div><div><span>02</span><h3>คำนวณและอ่านแยกศาสตร์</h3><p>ระบบเตรียมข้อมูลดวงและไพ่ตามหลักเกณฑ์ที่ตรวจสอบได้</p></div><div><span>03</span><h3>เชื่อมโยงเป็นคำอ่านเดียว</h3><p>สรุปสิ่งที่สนับสนุน ขัดแย้ง และนำไปคิดต่อได้</p></div><div><span>04</span><h3>อ่านบนเว็บ ส่งลิงก์เข้า LINE</h3><p>เปิดคำอ่านได้จากลิงก์ส่วนตัว และส่งลิงก์เข้า LINE ของคุณเพื่อกลับมาอ่านซ้ำ</p></div></div></section>
   </main>
-  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">✳</span> andao<span class="brand-period">.</span></a><p>อ่านดวงอย่างมีความหมาย<br>เพื่อเข้าใจตัวเองและก้าวต่อไป</p><div class="footer-right"><a href="#approach">แนวทางของเรา</a><a href="#readings">แพ็กเกจ</a><span>© 2026 ANDAO</span></div></footer>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">✳</span> andao<span class="brand-period">.</span></a><p>อ่านดวงอย่างมีความหมาย<br>เพื่อเข้าใจตัวเองและก้าวต่อไป</p><div class="footer-right"><a href="#approach">แนวทางของเรา</a><a href="#readings">บริการ</a><a href="privacy.html">ความเป็นส่วนตัว</a><span>© 2026 ANDAO</span></div></footer>
 </body>
 </html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>คำอ่านของคุณ — AnDao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="reading.js"></script>
+</head>
+<body class="reading-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AnDao หน้าแรก"><span class="brand-mark">✳</span> andao<span class="brand-period">.</span></a>
+    <span class="beta-chip">BETA</span>
+  </header>
+  <main class="reading-main">
+    <div class="reading-head">
+      <div class="section-kicker">YOUR NATAL OVERVIEW <span>✳</span></div>
+      <h1 id="reading-title">คำอ่านของคุณ</h1>
+      <p id="reading-sub" class="reading-sub" aria-live="polite">กำลังเปิดคำอ่าน…</p>
+    </div>
+    <div id="reading-body"></div>
+    <section class="reading-actions" id="reading-actions" hidden>
+      <h2>เก็บคำอ่านนี้ไว้</h2>
+      <p>ลิงก์นี้เป็นลิงก์ส่วนตัว ใครที่มีลิงก์จะเปิดอ่านคำอ่านและวันเกิดของคุณได้ ส่งให้เฉพาะตัวเองหรือคนที่คุณไว้ใจ ลิงก์ใช้ได้ถึง <span id="expires"></span></p>
+      <div class="action-row">
+        <a class="button button-dark" id="line-share" href="#" target="_blank" rel="noopener">ส่งลิงก์เข้า LINE <span>↗</span></a>
+        <button class="button button-light" id="copy-link" type="button">คัดลอกลิงก์</button>
+        <button class="button button-outline" id="print" type="button">พิมพ์ / บันทึก PDF</button>
+      </div>
+      <p class="form-message" id="action-message" aria-live="polite"></p>
+    </section>
+    <details class="provenance" id="provenance" hidden><summary>วิธีคำนวณและเวอร์ชัน</summary><pre id="provenance-body"></pre></details>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">✳</span> andao<span class="brand-period">.</span></a><p>คำอ่านเพื่อสะท้อนความคิด ไม่ใช่การรับประกันเหตุการณ์<br>ไม่ใช่คำแนะนำด้านการแพทย์ กฎหมาย หรือการเงิน</p><div class="footer-right"><a href="privacy.html">ความเป็นส่วนตัว</a><span>© 2026 ANDAO</span></div></footer>
+</body>
+</html>
