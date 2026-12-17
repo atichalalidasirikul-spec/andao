@@ -61,5 +61,7 @@ Install the pinned Swiss binding with `pnpm install --ignore-scripts` from this 
 - Required Vercel environment variables:
   - `ANDAO_INVITE_CODES`: comma-separated invite codes (case-insensitive). A link `https://andao.vercel.app/?invite=CODE#start` pre-fills the code.
   - `ANDAO_READING_SECRET`: at least 32 random characters. Changing it makes every existing reading link stop working.
+  - `ANTHROPIC_API_KEY` (optional): turns on the full Claude-written reading (personality, year ahead, love, work and money, wellbeing, month by month, lucky details, Tarot). Model: `claude-opus-5-5`, override with `ANDAO_WRITER_MODEL`.
+  - Vercel Blob store connected to the project (optional, needed with the key): keeps each written reading, encrypted, so a link shows the same text and is paid for once. Without both, the page shows the template overview as before.
 - `/api/status` reports `beta.state` (`ready` or `setup_required` with the missing variable names).
 - Consent wording and the Thai privacy notice (draft) are in `public/index.html` and `public/privacy.html`.

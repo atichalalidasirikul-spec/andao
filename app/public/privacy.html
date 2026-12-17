@@ -2,26 +2,39 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14173A">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>ประกาศความเป็นส่วนตัว (ช่วงเบต้า) — AnDao</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/" aria-label="AnDao หน้าแรก"><span class="brand-mark">✳</span> andao<span class="brand-period">.</span></a></header>
-  <main class="legal-main">
-    <div class="section-kicker">PRIVACY · FREE BETA <span>✳</span></div>
-    <h1>ประกาศความเป็นส่วนตัว (ช่วงเบต้า)</h1>
-    <p class="draft-banner">ฉบับร่างสำหรับเบต้าแบบเชิญเท่านั้น ปรับปรุงล่าสุด 16 ธันวาคม 2569 · ยังรอการตรวจทานทางกฎหมายก่อนเปิดให้บริการเชิงพาณิชย์</p>
-
-    <h2>1. ใครดูแลข้อมูลของคุณ</h2>
+<div class="app">
+  <div class="screen">
+    <header class="app-bar with-rule">
+      <a class="icon-btn" href="/" aria-label="หน้าแรก" onclick="if (history.length > 1 &amp;&amp; document.referrer.startsWith(location.origin)) { history.back(); return false; }"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <span class="app-bar-title">ความเป็นส่วนตัว</span><span class="icon-btn-spacer"></span>
+    </header>
+    <main class="screen-body">
+      <h1 class="title">ข้อมูลของคุณ แบบสั้น ๆ</h1>
+      <div class="qa">
+        <div><h2>เราใช้อะไร</h2><p>วัน เวลา และที่เกิด ชื่อเล่น (ถ้ากรอก) หัวข้อที่เลือก และรหัสเชิญ ไม่ขอเลขบัตรประชาชน และไม่มีการชำระเงินในช่วงเบต้า</p></div>
+        <div><h2>เก็บไว้ที่ไหน</h2><p>ไม่มีฐานข้อมูล ข้อมูลเกิดถูกเข้ารหัสไว้ในลิงก์คำอ่านของคุณ ลิงก์ใช้ได้ 90 วัน</p></div>
+        <div><h2>ใครเห็นได้</h2><p>ใครที่มีลิงก์ของคุณ ส่งให้ตัวเองหรือคนที่ไว้ใจเท่านั้น</p></div>
+        <div><h2>สิทธิของคุณ</h2><p>ถอนความยินยอม ขอลบ หรือขอให้ลิงก์ใช้ไม่ได้ ติดต่อเราทาง LINE ของ AnDao ตาม PDPA</p></div>
+      </div>
+      <details class="disclosure" id="full">
+        <summary>อ่านประกาศฉบับเต็ม</summary>
+        <div class="legal">
+        <h1 class="visually-hidden">ประกาศความเป็นส่วนตัว (ช่วงเบต้า)</h1>
+        <h3>1. ใครดูแลข้อมูลของคุณ</h3>
     <p>AnDao เป็นผู้ควบคุมข้อมูลส่วนบุคคลตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ติดต่อเรื่องข้อมูลส่วนบุคคลได้ทางบัญชี LINE ของ AnDao หรืออีเมลที่แจ้งไว้ในคำเชิญเข้าร่วมเบต้า</p>
 
-    <h2>2. ข้อมูลที่เราใช้</h2>
+    <h3>2. ข้อมูลที่เราใช้</h3>
     <ul>
       <li>วันเกิด เวลาเกิด (หรือการระบุว่าไม่ทราบเวลา) และจังหวัดหรือพิกัดสถานที่เกิด</li>
       <li>ชื่อเล่น หากคุณกรอก (ไม่บังคับ)</li>
@@ -30,29 +43,34 @@
     </ul>
     <p>เราไม่ขอเลขบัตรประชาชน ข้อมูลสุขภาพ หรือข้อมูลการเงิน และไม่มีการชำระเงินในช่วงเบต้า</p>
 
-    <h2>3. เราใช้ข้อมูลเพื่ออะไร และฐานทางกฎหมาย</h2>
+    <h3>3. เราใช้ข้อมูลเพื่ออะไร และฐานทางกฎหมาย</h3>
     <p>เราใช้ข้อมูลเกิดเพื่อคำนวณดวงกำเนิดแบบตะวันตกและแบบไทย เปิดไพ่ทาโรต์ และจัดทำคำอ่านภาพรวมของคุณเท่านั้น โดยอาศัยความยินยอมของคุณ ซึ่งคุณให้ด้วยการทำเครื่องหมายในแบบฟอร์ม เราไม่ใช้ข้อมูลนี้เพื่อการโฆษณา ไม่ขาย และไม่ส่งต่อให้ผู้อื่นเพื่อการตลาด</p>
 
-    <h2>4. เราเก็บข้อมูลอย่างไร และนานเท่าไร</h2>
+    <h3>4. เราเก็บข้อมูลอย่างไร และนานเท่าไร</h3>
     <p>ช่วงเบต้าเราไม่บันทึกข้อมูลเกิดของคุณไว้ในฐานข้อมูล ระบบจะเข้ารหัสข้อมูลเกิดไว้ในลิงก์คำอ่านของคุณ และถอดรหัสเพื่อแสดงคำอ่านทุกครั้งที่เปิดลิงก์ ลิงก์ใช้ได้ 90 วันนับจากวันที่สร้าง</p>
     <p>ใครที่มีลิงก์จะเปิดอ่านคำอ่านและวันเกิดของคุณได้ จึงควรส่งลิงก์เฉพาะให้ตัวเองหรือคนที่คุณไว้ใจ หากต้องการให้ลิงก์ใช้ไม่ได้ก่อนกำหนด ติดต่อเราได้ (การยกเลิกจะมีผลกับลิงก์เบต้าทั้งหมดพร้อมกัน แล้วเราจะช่วยสร้างคำอ่านใหม่ให้)</p>
 
-    <h2>5. ผู้ให้บริการที่เกี่ยวข้อง</h2>
+    <h3>5. ผู้ให้บริการที่เกี่ยวข้อง</h3>
     <ul>
       <li>Vercel Inc. (สหรัฐอเมริกา) โฮสต์เว็บไซต์และประมวลผลคำขอ ข้อมูลจึงอาจถูกประมวลผลนอกประเทศไทย</li>
       <li>Google Fonts โหลดแบบอักษรของหน้าเว็บ ซึ่งจะเห็นที่อยู่ IP ของคุณ</li>
       <li>LINE เมื่อคุณกดส่งลิงก์เข้า LINE เอง ลิงก์จะถูกส่งผ่านบัญชี LINE ของคุณ</li>
     </ul>
 
-    <h2>6. สิทธิของคุณ</h2>
+    <h3>6. สิทธิของคุณ</h3>
     <p>คุณมีสิทธิถอนความยินยอม ขอเข้าถึง ขอแก้ไข ขอลบ ขอระงับการใช้ หรือคัดค้านการใช้ข้อมูลส่วนบุคคลของคุณ และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล การถอนความยินยอมไม่กระทบสิ่งที่ทำไปก่อนหน้า แต่เราจะไม่สามารถจัดทำคำอ่านใหม่ให้ได้</p>
 
-    <h2>7. อายุของผู้ใช้</h2>
+    <h3>7. อายุของผู้ใช้</h3>
     <p>เบต้านี้สำหรับผู้มีอายุ 20 ปีขึ้นไปเท่านั้น</p>
 
-    <h2>8. ลักษณะของคำอ่าน</h2>
+    <h3>8. ลักษณะของคำอ่าน</h3>
     <p>คำอ่านของ AnDao เป็นมุมมองเพื่อทำความเข้าใจตัวเองและสะท้อนความคิด ไม่ใช่การรับประกันเหตุการณ์ และไม่ใช่คำแนะนำด้านการแพทย์ กฎหมาย หรือการเงิน ส่วนโหราศาสตร์ไทยยังเป็นฉบับทดลอง (provisional) ที่รอการตรวจสอบจากผู้เชี่ยวชาญ</p>
-  </main>
-  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">✳</span> andao<span class="brand-period">.</span></a><p>อ่านดวงอย่างมีความหมาย<br>เพื่อเข้าใจตัวเองและก้าวต่อไป</p><div class="footer-right"><a href="/">หน้าแรก</a><span>© 2026 ANDAO</span></div></footer>
+        </div>
+      </details>
+      <p class="draft-note">ฉบับร่างสำหรับเบต้าแบบเชิญเท่านั้น ปรับปรุงล่าสุด 16 ธันวาคม 2569 · ยังรอการตรวจทานทางกฎหมายก่อนเปิดให้บริการเชิงพาณิชย์ · สำหรับผู้มีอายุ 20 ปีขึ้นไป</p>
+    </main>
+  </div>
+</div>
+<script>if (location.hash === '#full') document.getElementById('full').open = true;</script>
 </body>
 </html>
