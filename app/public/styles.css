@@ -309,3 +309,23 @@ h1[tabindex="-1"]:focus { outline: none; }
 .yg-label { font-size: 11px; margin-top: 4px; opacity: 0.8; }
 .yg-note { font-size: 13px; opacity: 0.8; }
 .verse .verse-lines { font-family: 'Noto Serif Thai', serif; line-height: 2; text-align: center; }
+
+/* ---------- Card picking (step 5) ---------- */
+.pick-count { margin: 4px 0 12px; font-size: 15px; color: var(--gold); }
+.deck { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+.deck-card {
+  position: relative; aspect-ratio: 5 / 8; padding: 0; border-radius: 5px; cursor: pointer;
+  border: 1px solid rgba(237, 190, 85, 0.55);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(237, 190, 85, 0.35) 0 14%, transparent 15%),
+    repeating-linear-gradient(45deg, #1F2454 0 4px, #262C63 4px 8px);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.deck-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.deck-card[aria-pressed="true"] { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 6px 14px rgba(0, 0, 0, .45); }
+.deck-card:disabled { opacity: .45; cursor: default; }
+.deck-mark { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #14173A; }
+.deck-card[aria-pressed="true"] .deck-mark { background: rgba(237, 190, 85, 0.92); border-radius: 4px; }
+.btn-link { margin: 14px auto 0; display: block; background: none; border: 0; color: var(--text-2); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; padding: 8px; }
+@media (min-width: 700px) { .deck { grid-template-columns: repeat(13, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .deck-card { transition: none; } }

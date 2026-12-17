@@ -68,9 +68,9 @@
     <section class="screen" data-screen="start" data-step="1" hidden aria-labelledby="s1-title">
       <header class="app-bar">
         <a class="icon-btn" href="#" data-back aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-        <span class="step-count">ขั้นที่ 1 จาก 4</span><span class="icon-btn-spacer"></span>
+        <span class="step-count">ขั้นที่ 1 จาก 5</span><span class="icon-btn-spacer"></span>
       </header>
-      <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
       <div class="screen-body">
         <h1 id="s1-title" class="title">ใส่รหัสเชิญของคุณ</h1>
         <p class="lede">ช่วงเบต้าเปิดฟรีสำหรับผู้ได้รับเชิญ ถ้าคุณเปิดจากลิงก์เชิญใน LINE รหัสจะใส่ไว้ให้แล้ว</p>
@@ -95,9 +95,9 @@
     <section class="screen" data-screen="birth" data-step="2" hidden aria-labelledby="s2-title">
       <header class="app-bar">
         <a class="icon-btn" href="#" data-back aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-        <span class="step-count">ขั้นที่ 2 จาก 4</span><span class="icon-btn-spacer"></span>
+        <span class="step-count">ขั้นที่ 2 จาก 5</span><span class="icon-btn-spacer"></span>
       </header>
-      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
       <div class="screen-body">
         <h1 id="s2-title" class="title">คุณเกิดเมื่อไร</h1>
         <p class="lede">เวลาเกิดยิ่งแม่น คำอ่านเรื่องลัคนาและเรือนชะตายิ่งชัด ไม่ทราบก็ยังอ่านได้</p>
@@ -130,9 +130,9 @@
     <section class="screen" data-screen="place" data-step="3" hidden aria-labelledby="s3-title">
       <header class="app-bar">
         <a class="icon-btn" href="#" data-back aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-        <span class="step-count">ขั้นที่ 3 จาก 4</span><span class="icon-btn-spacer"></span>
+        <span class="step-count">ขั้นที่ 3 จาก 5</span><span class="icon-btn-spacer"></span>
       </header>
-      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
       <div class="screen-body">
         <h1 id="s3-title" class="title">คุณเกิดที่ไหน</h1>
         <p class="lede">ใช้หาตำแหน่งดาวและเวลาท้องถิ่นตอนคุณเกิด</p>
@@ -162,12 +162,12 @@
     <section class="screen" data-screen="focus" data-step="4" hidden aria-labelledby="s4-title">
       <header class="app-bar">
         <a class="icon-btn" href="#" data-back aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-        <span class="step-count">ขั้นที่ 4 จาก 4</span><span class="icon-btn-spacer"></span>
+        <span class="step-count">ขั้นที่ 4 จาก 5</span><span class="icon-btn-spacer"></span>
       </header>
-      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
       <div class="screen-body">
         <h1 id="s4-title" class="title">อยากสำรวจเรื่องไหน</h1>
-        <p class="lede">ไพ่ทาโรต์ 3 ใบจะเปิดตามเรื่องที่คุณเลือก</p>
+        <p class="lede">ขั้นต่อไปคุณจะได้เลือกไพ่ทาโรต์ 3 ใบเองสำหรับเรื่องนี้</p>
         <fieldset class="field">
           <legend class="visually-hidden">หัวข้อ</legend>
           <div class="choice-grid">
@@ -184,8 +184,28 @@
       </div>
       <div class="dock">
         <p class="form-message" data-message aria-live="polite"></p>
+        <button class="btn btn-gold" type="button" data-next="cards">ต่อไป เลือกไพ่</button>
+      </div>
+    </section>
+
+    <!-- Step 5: pick three cards -->
+    <section class="screen" data-screen="cards" data-step="5" hidden aria-labelledby="s5-title">
+      <header class="app-bar">
+        <a class="icon-btn" href="#" data-back aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <span class="step-count">ขั้นที่ 5 จาก 5</span><span class="icon-btn-spacer"></span>
+      </header>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div class="screen-body">
+        <h1 id="s5-title" class="title">เลือกไพ่ 3 ใบ</h1>
+        <p class="lede">นึกถึงเรื่องที่อยากรู้ แล้วแตะไพ่ที่รู้สึกว่าใช่ ใบแรกคือสิ่งที่ผ่านมา ใบที่สองคือสิ่งที่กำลังเกิดขึ้น ใบที่สามคือก้าวถัดไป</p>
+        <p class="pick-count" id="pick-count" aria-live="polite">เลือกแล้ว 0 จาก 3 ใบ</p>
+        <div class="deck" id="deck" role="group" aria-label="ไพ่ทาโรต์ 78 ใบ คว่ำหน้าอยู่"></div>
+        <button class="btn-link" type="button" id="pick-for-me">ให้ระบบเลือกให้</button>
+      </div>
+      <div class="dock">
+        <p class="form-message" data-message aria-live="polite"></p>
         <p class="dock-note">เราไม่เก็บข้อมูลเกิดไว้ในฐานข้อมูล</p>
-        <button class="btn btn-gold" type="submit">สร้างคำอ่านของฉัน</button>
+        <button class="btn btn-gold" type="submit">เปิดไพ่และสร้างคำอ่าน</button>
       </div>
     </section>
   </form>
@@ -204,7 +224,7 @@
       <ol class="making-steps" id="making-steps">
         <li>คำนวณดวงดาวตะวันตก</li>
         <li>คำนวณดวงไทย (ฉบับทดลอง)</li>
-        <li>เปิดไพ่ทาโรต์ 3 ใบ</li>
+        <li>เปิดไพ่ 3 ใบที่คุณเลือก</li>
         <li>เขียนคำอ่านของคุณ</li>
       </ol>
     </div>

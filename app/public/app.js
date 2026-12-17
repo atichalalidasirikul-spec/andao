@@ -5,8 +5,8 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const form = $('#reading-form');
 const screens = Object.fromEntries($$('[data-screen]').map((el) => [el.dataset.screen, el]));
-const STEPS = ['start', 'birth', 'place', 'focus'];
-const PREVIOUS = { start: 'home', birth: 'start', place: 'birth', focus: 'place' };
+const STEPS = ['start', 'birth', 'place', 'focus', 'cards'];
+const PREVIOUS = { start: 'home', birth: 'start', place: 'birth', focus: 'place', cards: 'focus' };
 let movedInApp = false;
 let busy = false;
 
@@ -80,6 +80,50 @@ placeList.addEventListener('change', () => {
   otherPlace.hidden = form.elements.placeId.value !== 'other';
 });
 
+// ---------- Step 5: pick three cards ----------
+// The deck is shuffled on the server, face down. The reader picks places in it.
+const DECK_SIZE = 78;
+const deck = $('#deck');
+const picks = [];
+deck.innerHTML = Array.from({ length: DECK_SIZE }, (_, i) => `<button type="button" class="deck-card" data-index="${i}" aria-pressed="false" aria-label="ไพ่ใบที่ ${i + 1}"><span class="deck-mark" aria-hidden="true"></span></button>`).join('');
+
+function renderPicks() {
+  for (const card of $$('.deck-card', deck)) {
+    const order = picks.indexOf(Number(card.dataset.index));
+    card.setAttribute('aria-pressed', String(order >= 0));
+    card.querySelector('.deck-mark').textContent = order >= 0 ? String(order + 1) : '';
+    card.disabled = order < 0 && picks.length >= 3;
+  }
+  $('#pick-count').textContent = picks.length === 3 ? 'ครบ 3 ใบแล้ว พร้อมเปิดไพ่' : `เลือกแล้ว ${picks.length} จาก 3 ใบ`;
+}
+
+function togglePick(index) {
+  const at = picks.indexOf(index);
+  if (at >= 0) picks.splice(at, 1);
+  else if (picks.length < 3) picks.push(index);
+}
+
+deck.addEventListener('click', (event) => {
+  const card = event.target.closest('.deck-card');
+  if (!card) return;
+  togglePick(Number(card.dataset.index));
+  renderPicks();
+  if (picks.length === 3) say(null);
+});
+
+$('#pick-for-me').addEventListener('click', () => {
+  picks.length = 0;
+  const values = new Uint32Array(16);
+  crypto.getRandomValues(values);
+  for (const v of values) {
+    const i = v % DECK_SIZE;
+    if (!picks.includes(i) && picks.length < 3) picks.push(i);
+  }
+  renderPicks();
+  say(null);
+});
+renderPicks();
+
 // ---------- Status line on Home ----------
 async function loadStatus() {
   const line = $('#readiness-copy');
@@ -105,6 +149,7 @@ function payload() {
     birthTimeAccuracy: data.get('birthTimeAccuracy'),
     placeId: data.get('placeId'),
     consent: $('#consent').checked,
+    tarotPicks: picks.length === 3 ? [...picks] : undefined,
   };
   if (body.birthTimeAccuracy !== 'unknown') body.birthTime = data.get('birthTime') || undefined;
   if (body.placeId === 'other') {
@@ -125,6 +170,7 @@ function problemUpTo(step) {
     ['place', !body.placeId && 'กรุณาเลือกจังหวัดที่เกิด'],
     ['place', body.placeId === 'other' && (!Number.isFinite(body.latitude) || !Number.isFinite(body.longitude) || !body.timeZone) && 'กรุณาใส่ละติจูด ลองจิจูด และเขตเวลา'],
     ['focus', !body.consent && 'กรุณาทำเครื่องหมายยินยอมก่อนสร้างคำอ่าน'],
+    ['cards', !body.tarotPicks && 'กรุณาเลือกไพ่ให้ครบ 3 ใบ'],
   ];
   const limit = STEPS.indexOf(step);
   return checks.find(([where, problem]) => problem && STEPS.indexOf(where) <= limit) || null;
@@ -164,10 +210,10 @@ async function animateSteps(done) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (busy) return;
-  if (location.protocol === 'file:') { say('focus', 'นี่คือตัวอย่างหน้าเว็บ · เปิดผ่านเซิร์ฟเวอร์เพื่อสร้างคำอ่าน'); return; }
-  const problem = problemUpTo('focus');
+  if (location.protocol === 'file:') { say('cards', 'นี่คือตัวอย่างหน้าเว็บ · เปิดผ่านเซิร์ฟเวอร์เพื่อสร้างคำอ่าน'); return; }
+  const problem = problemUpTo('cards');
   if (problem) {
-    if (problem[0] !== 'focus') go(problem[0]);
+    if (problem[0] !== 'cards') go(problem[0]);
     say(problem[0], problem[1]);
     return;
   }
@@ -188,7 +234,7 @@ form.addEventListener('submit', async (event) => {
     location.href = result.path;
   } catch (error) {
     busy = false;
-    const step = error.status === 403 ? 'start' : 'focus';
+    const step = error.status === 403 ? 'start' : 'cards';
     show(step);
     if (screenFromHash() !== step) go(step);
     say(step, error.message && error.status ? error.message : 'ติดต่อระบบไม่ได้ ลองใหม่อีกครั้ง');
