@@ -1,60 +1,15 @@
 import { buildThaiFacts, thaiReadingParagraphs } from './thai-reading.mjs';
+import {
+  SIGN_TH, SIGN_ELEMENT, ELEMENTS, SIGN_VOICE, WESTERN_HOUSES, PLANET_TH, PLANET_DRIVE, ASPECT_NAME, ASPECT_KIND,
+  PAIR_VOICE, THAI_SIGN_TO_TROPICAL, MAJOR_STORY, SUIT_VOICE, RANK_STORY, POSITION_LEAD, LORD_IN_HOUSE,
+  MAJOR_KEY, RANK_KEY, SUIT_SHORT, MINOR_OVERRIDE,
+} from './voice.mjs';
 
 // Builds the one natal overview reading for the free beta (Thai text).
-// Everything here is template text driven by engine facts, so each sentence can
+// Template text driven by engine facts (words in voice.mjs), so each sentence can
 // be traced to a calculated position or a drawn card. No forecasts, no transits.
 
-export const OVERVIEW_TEMPLATE_VERSION = 'ANDAO_NATAL_OVERVIEW_TH_V1';
-
-const SIGN_TH = {
-  Aries: 'ราศีเมษ', Taurus: 'ราศีพฤษภ', Gemini: 'ราศีเมถุน', Cancer: 'ราศีกรกฎ',
-  Leo: 'ราศีสิงห์', Virgo: 'ราศีกันย์', Libra: 'ราศีตุลย์', Scorpio: 'ราศีพิจิก',
-  Sagittarius: 'ราศีธนู', Capricorn: 'ราศีมังกร', Aquarius: 'ราศีกุมภ์', Pisces: 'ราศีมีน',
-};
-
-const SIGN_TRAITS = {
-  Aries: 'กล้าเริ่มต้น ตรงไปตรงมา และมักเป็นฝ่ายลงมือก่อน',
-  Taurus: 'มั่นคง อดทน และให้คุณค่ากับความสบายใจและสิ่งที่จับต้องได้',
-  Gemini: 'อยากรู้อยากเห็น คิดไว และมีชีวิตชีวาเมื่อได้เรียนรู้และพูดคุย',
-  Cancer: 'อ่อนโยน ห่วงใย และผูกพันกับคนใกล้ชิดและพื้นที่ที่เรียกว่าบ้าน',
-  Leo: 'อบอุ่น มั่นใจ และอยากแสดงออกถึงสิ่งที่สร้างสรรค์',
-  Virgo: 'ละเอียด ช่างสังเกต และชอบทำสิ่งต่าง ๆ ให้ดีขึ้นอย่างเป็นระบบ',
-  Libra: 'ใส่ใจความสมดุล ความเป็นธรรม และความสัมพันธ์ที่กลมกลืน',
-  Scorpio: 'ลึกซึ้ง มุ่งมั่น และอยากเข้าใจสิ่งที่อยู่ใต้ผิวหน้า',
-  Sagittarius: 'รักอิสระ มองโลกกว้าง และแสวงหาความหมายของประสบการณ์',
-  Capricorn: 'มีวินัย รับผิดชอบ และคิดเป็นแผนระยะยาว',
-  Aquarius: 'คิดต่าง เป็นตัวของตัวเอง และใส่ใจเรื่องของส่วนรวม',
-  Pisces: 'เข้าอกเข้าใจผู้อื่น มีจินตนาการ และรับรู้ความรู้สึกได้ไว',
-};
-
-const SIGN_ELEMENT = {
-  Aries: 'fire', Leo: 'fire', Sagittarius: 'fire',
-  Taurus: 'earth', Virgo: 'earth', Capricorn: 'earth',
-  Gemini: 'air', Libra: 'air', Aquarius: 'air',
-  Cancer: 'water', Scorpio: 'water', Pisces: 'water',
-};
-
-const ELEMENTS = {
-  fire: { th: 'ไฟ', theme: 'แรงบันดาลใจและการลงมือทำ', tip: 'ตั้งเป้าเล็ก ๆ ที่ลงมือได้ทันที แล้วค่อยขยาย' },
-  earth: { th: 'ดิน', theme: 'ความเป็นจริงและความมั่นคง', tip: 'แตกเรื่องใหญ่ให้เป็นขั้นตอนที่จับต้องได้และทำอย่างสม่ำเสมอ' },
-  air: { th: 'ลม', theme: 'ความคิดและการเชื่อมโยงกับผู้คน', tip: 'พูดคุยหรือเขียนความคิดออกมา เพื่อให้เห็นทางเลือกชัดขึ้น' },
-  water: { th: 'น้ำ', theme: 'ความรู้สึกและความผูกพัน', tip: 'ฟังความรู้สึกของตัวเองก่อน แล้วค่อยตัดสินใจ' },
-};
-
-const PLANET_TH = {
-  Sun: 'ดวงอาทิตย์ (ตัวตน)', Moon: 'ดวงจันทร์ (อารมณ์)', Mercury: 'ดาวพุธ (ความคิดและการสื่อสาร)',
-  Venus: 'ดาวศุกร์ (ความรักและคุณค่า)', Mars: 'ดาวอังคาร (แรงขับ)', Jupiter: 'ดาวพฤหัสบดี (การเติบโต)',
-  Saturn: 'ดาวเสาร์ (ความรับผิดชอบ)', Uranus: 'ดาวยูเรนัส (การเปลี่ยนแปลง)', Neptune: 'ดาวเนปจูน (จินตนาการ)',
-  Pluto: 'ดาวพลูโต (การเปลี่ยนแปลงเชิงลึก)',
-};
-
-const ASPECT_TH = {
-  conjunction: 'อยู่ใกล้กัน (ร่วมราศี) พลังสองด้านนี้จึงทำงานร่วมกันอย่างเด่นชัด',
-  sextile: 'ทำมุมเกื้อหนุนกัน เมื่อคุณตั้งใจใช้สองด้านนี้ร่วมกัน มักเกิดโอกาสที่ดี',
-  square: 'ทำมุมท้าทายกัน อาจรู้สึกถึงแรงตึงระหว่างสองด้านนี้ ซึ่งเป็นแรงผลักให้เติบโตได้',
-  trine: 'ทำมุมไหลลื่นกัน สองด้านนี้มักทำงานด้วยกันได้อย่างเป็นธรรมชาติ',
-  opposition: 'อยู่ตรงข้ามกัน ชีวิตอาจชวนให้หาจุดสมดุลระหว่างสองด้านนี้',
-};
+export const OVERVIEW_TEMPLATE_VERSION = 'ANDAO_NATAL_OVERVIEW_TH_V2';
 
 const PERSONAL_POINTS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 
@@ -72,7 +27,7 @@ const ACCURACY_NOTE = {
   unknown: 'ไม่ทราบเวลาเกิด คำอ่านนี้จึงงดลัคนาและเรือน และใช้เฉพาะตำแหน่งดาวที่ไม่เปลี่ยนมากในวันเกิด',
 };
 
-const signTh = (sign) => SIGN_TH[sign] || sign;
+const signTh = (sign) => `ราศี${SIGN_TH[sign] || sign}`;
 
 // For a known time the engine gives one sign; for an unknown time it gives the
 // signs a body passed through during the birth day.
@@ -81,12 +36,6 @@ function signsOf(chart, body) {
   if (!position) return [];
   if (position.sign) return [position.sign];
   return position.longitudeRange?.zodiacSignsPossible || position.longitudeRange?.possibleSigns || [];
-}
-
-function signParagraph(label, signs, frame) {
-  if (!signs.length) return null;
-  if (signs.length === 1) return `${label}อยู่${signTh(signs[0])}: ${frame}มีแนวโน้ม${SIGN_TRAITS[signs[0]]}`;
-  return `${label}อยู่ระหว่าง${signs.map(signTh).join('กับ')} เพราะดาวย้ายราศีในวันเกิดของคุณ: ${frame}อาจมีทั้งลักษณะที่${signs.map((s) => SIGN_TRAITS[s]).join(' และลักษณะที่')}`;
 }
 
 function elementBalance(chart) {
@@ -103,79 +52,180 @@ function elementBalance(chart) {
   return { counts, counted, dominant: top.length === 1 ? top[0] : null, tied: top.length > 1 ? top : [], missing: ranked.filter(([, n]) => n === 0).map(([el]) => el) };
 }
 
-function tightestAspect(chart) {
-  const majors = new Set(Object.keys(ASPECT_TH));
+const FAST = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'];
+
+// The two tightest major aspects that involve at least one personal planet.
+function topAspects(chart, count = 2) {
   return (chart.aspects || [])
-    .filter((a) => majors.has(a.aspect) && PERSONAL_POINTS.includes(a.bodyA) && PERSONAL_POINTS.includes(a.bodyB))
-    .filter((a) => ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'].includes(a.bodyA) || ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'].includes(a.bodyB))
-    .sort((a, b) => a.orb - b.orb)[0] || null;
+    .filter((a) => ASPECT_NAME[a.aspect] && PERSONAL_POINTS.includes(a.bodyA) && PERSONAL_POINTS.includes(a.bodyB))
+    .filter((a) => FAST.includes(a.bodyA) || FAST.includes(a.bodyB))
+    .filter((a) => a.orb <= 3)
+    .sort((a, b) => a.orb - b.orb)
+    .slice(0, count);
+}
+
+function aspectParagraph(a) {
+  const [first, second] = PERSONAL_POINTS.indexOf(a.bodyA) <= PERSONAL_POINTS.indexOf(a.bodyB) ? [a.bodyA, a.bodyB] : [a.bodyB, a.bodyA];
+  const kind = ASPECT_KIND[a.aspect];
+  const basis = `${PLANET_TH[first]}กับ${PLANET_TH[second]}ทำมุม${ASPECT_NAME[a.aspect]}กัน (คลาดจากมุมพอดีเพียง ${a.orb.toFixed(1)}°)`;
+  const pair = PAIR_VOICE[`${first}|${second}`];
+  if (pair) return `${basis} ${pair[kind]}`;
+  const A = PLANET_DRIVE[first];
+  const B = PLANET_DRIVE[second];
+  if (kind === 'easy') return `${basis} ${A}กับ${B}ของคุณทำงานด้วยกันได้ราบรื่น นี่คือพรสวรรค์ที่คุณอาจมองข้าม เพราะมันง่ายเกินไปสำหรับคุณ`;
+  if (kind === 'hard') return `${basis} ${A}กับ${B}ของคุณดึงกันอยู่ เป็นเรื่องที่ชีวิตพาให้ฝึกซ้ำ ๆ แต่เมื่อจับทางได้ มันจะเป็นแรงขับที่พาคุณไปได้ไกลกว่าคนอื่น`;
+  return `${basis} ${A}กับ${B}ของคุณหลอมรวมกัน สองเรื่องนี้แยกจากกันไม่ได้ในตัวคุณ`;
+}
+
+const positionOf = (chart, body) => chart.positions.find((p) => p.body === body);
+const voiceOf = (signs, key) => signs.map((s) => SIGN_VOICE[s][key]).join(' หรือ ');
+
+// Planets that both systems put in the same house number, even though they
+// count houses differently (Western houses from the exact Ascendant, Thai
+// whole-sign houses from the sidereal ลัคนา).
+function sharedHouses(western, thai) {
+  if (!western.angles?.ascendant || !thai.lagna) return [];
+  return ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']
+    .map((body) => ({ body, w: positionOf(western, body)?.house, t: positionOf(thai, body)?.house }))
+    .filter((x) => x.w && x.w === x.t);
+}
+
+const cardTh = (card) => card.nameTh.replace(/ /g, '');
+
+function cardVoice(card, seenSuits = new Set()) {
+  const n = Number(String(card.cardId).split('-').pop());
+  if (card.arcana === 'major') return { story: MAJOR_STORY[n], key: MAJOR_KEY[n] };
+  const special = MINOR_OVERRIDE[card.cardId];
+  if (special) return special;
+  const suitLine = seenSuits.has(card.suit) ? '' : `ไพ่ชุด${card.nameTh.split(' ').pop()}คือ${SUIT_VOICE[card.suit].story} `;
+  seenSuits.add(card.suit);
+  return {
+    story: `${suitLine}ใบนี้บอกว่า${RANK_STORY[n - 1]}`,
+    key: `${RANK_KEY[n - 1]}ในเรื่อง${SUIT_SHORT[card.suit]}`,
+  };
+}
+
+function tarotParagraph(card, seenSuits) {
+  const lead = POSITION_LEAD[card.position] || card.positionLabel;
+  const ask = card.position === 'next_step' ? ` ลองถามตัวเองว่า: ${card.question}` : '';
+  return `${lead}: ${cardTh(card)} (${card.name}) ${cardVoice(card, seenSuits).story}${ask}`;
+}
+
+function tarotTie(tarot, dominantElement) {
+  const majors = tarot.cards.filter((c) => c.arcana === 'major').length;
+  const suits = tarot.cards.map((c) => c.suit).filter(Boolean);
+  const suitCount = suits.reduce((m, s) => ({ ...m, [s]: (m[s] || 0) + 1 }), {});
+  const [topSuit, topN] = Object.entries(suitCount).sort((a, b) => b[1] - a[1])[0] || [];
+  const [past, present, next] = ['past', 'present', 'next_step'].map((id) => tarot.cards.find((c) => c.position === id));
+  const out = [];
+  if (past && present && next) out.push(`อ่านสามใบต่อกันเป็นเรื่องเดียว: คุณเพิ่งผ่าน${cardVoice(past).key} ตอนนี้สิ่งที่ต้องใช้คือ${cardVoice(present).key} และก้าวต่อไปคือ${cardVoice(next).key}`);
+  if (majors >= 2) out.push(`ไพ่ชุดใหญ่ (Major Arcana) ออกมาถึง ${majors} ใบ เรื่องที่คุณถามจึงเป็นจังหวะสำคัญของชีวิต มากกว่าเรื่องรายวัน`);
+  else if (majors === 0) out.push('ไม่มีไพ่ชุดใหญ่เลย เรื่องนี้จึงอยู่ในมือคุณมากกว่าที่คิด เป็นเรื่องที่แก้ได้ด้วยการตัดสินใจและการลงมือในชีวิตประจำวัน');
+  if (topN >= 2) {
+    const el = SUIT_VOICE[topSuit].element;
+    const match = el === dominantElement ? ` ซึ่งตรงกับธาตุ${ELEMENTS[el].th}ที่เด่นในดวงกำเนิดของคุณพอดี` : '';
+    out.push(`ไพ่ชุด${tarot.cards.find((c) => c.suit === topSuit).nameTh.split(' ').pop()}ออกมาถึง ${topN} ใบ ช่วงนี้น้ำหนักจึงอยู่ที่${SUIT_VOICE[topSuit].story}${match}`);
+  }
+  return out;
 }
 
 export function buildOverview({ name, focus, place, western, thai, tarot }) {
   const accuracy = western.input.birthTimeAccuracy;
   const sections = [];
+  const you = name ? `คุณ${name}` : 'คุณ';
 
-  const greeting = name ? `คุณ${name}` : 'คุณ';
   const intro = [
-    `คำอ่านภาพรวมนี้จัดทำจากข้อมูลเกิดของ${greeting} (${western.input.birthDate}${western.input.birthTime ? ` เวลา ${western.input.birthTime.slice(0, 5)} น.` : ''}${place ? ` ที่${place}` : ''}) โดยอ่านแยกทีละศาสตร์ แล้วจึงเชื่อมโยงกันในตอนท้าย`,
-    'คำอ่านนี้เป็นมุมมองเพื่อทำความเข้าใจตัวเอง ไม่ใช่การรับประกันเหตุการณ์ และไม่ใช่คำแนะนำด้านการแพทย์ กฎหมาย หรือการเงิน',
+    `คำอ่านนี้คำนวณจากข้อมูลเกิดของ${you} (${western.input.birthDate}${western.input.birthTime ? ` เวลา ${western.input.birthTime.slice(0, 5)} น.` : ''}${place ? ` ที่${place}` : ''}) ทุกประโยคอ้างอิงตำแหน่งดาวหรือไพ่ที่คำนวณได้จริง และบอกไว้ว่ามาจากตรงไหน`,
+    'คำอ่านนี้มีไว้เพื่อทำความเข้าใจตัวเอง ไม่ใช่การรับประกันเหตุการณ์ และไม่ใช่คำแนะนำด้านการแพทย์ กฎหมาย หรือการเงิน',
   ];
   if (ACCURACY_NOTE[accuracy]) intro.push(ACCURACY_NOTE[accuracy]);
   sections.push({ id: 'intro', title: 'ก่อนเริ่มอ่าน', paragraphs: intro });
 
-  // Western natal
-  const westernParas = [];
   const sun = signsOf(western, 'Sun');
   const moon = signsOf(western, 'Moon');
-  westernParas.push(signParagraph('ดวงอาทิตย์', sun, 'แก่นตัวตนของคุณ'));
-  westernParas.push(signParagraph('ดวงจันทร์', moon, 'ด้านอารมณ์และสิ่งที่ทำให้ใจสงบของคุณ'));
-  if (western.angles?.ascendant) {
-    const asc = western.angles.ascendant.sign;
-    westernParas.push(`ลัคนา (ราศีขึ้น) อยู่${signTh(asc)}: ภาพแรกที่คนอื่นเห็นในตัวคุณ และวิธีที่คุณเริ่มต้นกับสิ่งใหม่ มักออกมาในแบบที่${SIGN_TRAITS[asc]}`);
-  }
+  const asc = western.angles?.ascendant?.sign || null;
+  const sunPos = positionOf(western, 'Sun');
+  const moonPos = positionOf(western, 'Moon');
   const balance = elementBalance(western);
+  const aspects = topAspects(western);
+  const thaiFacts = buildThaiFacts(thai);
+
+  // ---------- Western ----------
+  const westernParas = [];
+  if (sun.length) {
+    const house = asc && sunPos?.house ? ` ดวงอาทิตย์อยู่เรือนที่ ${sunPos.house} เรือนของ${WESTERN_HOUSES[sunPos.house - 1]} ที่นี่คือเวทีที่คุณได้เป็นตัวเองมากที่สุด` : '';
+    westernParas.push(`ดวงอาทิตย์ของคุณอยู่${sun.map(signTh).join(' หรือ ')} ซึ่งบอกแก่นของตัวคุณ คุณเป็นคนที่${voiceOf(sun, 'core')}${house}`);
+  }
+  if (moon.length) {
+    const house = asc && moonPos?.house ? ` ดวงจันทร์อยู่เรือนที่ ${moonPos.house} เรื่อง${WESTERN_HOUSES[moonPos.house - 1]}จึงผูกกับอารมณ์ของคุณโดยตรง เมื่อด้านนี้ดี ใจคุณก็ดีตาม` : '';
+    const range = moon.length > 1 ? ' (ดวงจันทร์ย้ายราศีในวันเกิดของคุณ จึงอ่านไว้ทั้งสองแบบ)' : '';
+    westernParas.push(`ดวงจันทร์อยู่${moon.map(signTh).join(' หรือ ')}${range} ใจคุณสงบเมื่อ${voiceOf(moon, 'need')}${house}`);
+  }
+  if (sun.length === 1 && moon.length === 1) {
+    const [es, em] = [SIGN_ELEMENT[sun[0]], SIGN_ELEMENT[moon[0]]];
+    const friendly = (a, b) => a === b || ['fire|air', 'air|fire', 'earth|water', 'water|earth'].includes(`${a}|${b}`);
+    if (es === em) westernParas.push(`ดวงอาทิตย์กับดวงจันทร์เป็นธาตุ${ELEMENTS[es].th}ทั้งคู่ ข้างนอกกับข้างในของคุณจึงไปทางเดียวกัน คนรอบตัวอ่านคุณออกได้ไม่ยาก`);
+    else if (friendly(es, em)) westernParas.push(`ดวงอาทิตย์ (ธาตุ${ELEMENTS[es].th}) กับดวงจันทร์ (ธาตุ${ELEMENTS[em].th}) เป็นธาตุที่หนุนกัน สิ่งที่คุณอยากทำกับสิ่งที่ใจต้องการจึงไม่ค่อยขัดกัน`);
+    else westernParas.push(`ดวงอาทิตย์ (ธาตุ${ELEMENTS[es].th}) กับดวงจันทร์ (ธาตุ${ELEMENTS[em].th}) ไปคนละแนว คนที่เพิ่งรู้จักอาจเห็นคุณแค่ครึ่งเดียว อีกครึ่งจะเห็นก็ต่อเมื่อสนิทกันแล้ว`);
+  }
+  if (asc) westernParas.push(`ลัคนา (ราศีที่ขึ้นขอบฟ้าตอนคุณเกิด) อยู่${signTh(asc)} คนที่เพิ่งเจอคุณมักรู้สึกว่าคุณ${SIGN_VOICE[asc].style}`);
+  for (const a of aspects) westernParas.push(aspectParagraph(a));
   if (balance.dominant) {
     const el = ELEMENTS[balance.dominant];
-    westernParas.push(`เมื่อนับดาวหลัก ${balance.counted} ดวงตามธาตุของราศี ธาตุ${el.th}เด่นที่สุด (${balance.counts[balance.dominant]} ดวง) จุดแข็งของคุณจึงมักอยู่ที่${el.theme}`);
+    westernParas.push(`นับดาวหลัก ${balance.counted} ดวงตามธาตุ ธาตุ${el.th}มากที่สุด (${balance.counts[balance.dominant]} ดวง) จุดแข็งของคุณจึงอยู่ที่${el.theme}`);
   }
-  if (balance.tied.length) {
-    westernParas.push(`เมื่อนับดาวหลัก ${balance.counted} ดวงที่ระบุราศีได้แน่ชัด ธาตุ${balance.tied.map((el) => ELEMENTS[el].th).join(' และธาตุ')}มีน้ำหนักเท่ากัน คุณจึงมักใช้ทั้ง${balance.tied.map((el) => ELEMENTS[el].theme).join(' และ')}`);
-  }
-  for (const el of balance.missing) {
-    westernParas.push(`ไม่มีดาวหลักอยู่ในธาตุ${ELEMENTS[el].th} เรื่อง${ELEMENTS[el].theme}จึงอาจเป็นสิ่งที่คุณต้องตั้งใจฝึกมากกว่าเรื่องอื่น`);
-  }
-  const aspect = tightestAspect(western);
-  if (aspect) {
-    westernParas.push(`มุมดาวที่ชัดที่สุดในดวงของคุณ: ${PLANET_TH[aspect.bodyA]} กับ ${PLANET_TH[aspect.bodyB]} ${ASPECT_TH[aspect.aspect]} (คลาดจากมุมพอดี ${aspect.orb.toFixed(1)}°)`);
-  }
-  sections.push({ id: 'western', title: 'โหราศาสตร์ตะวันตก (ดวงกำเนิด)', paragraphs: westernParas.filter(Boolean) });
+  for (const el of balance.missing) westernParas.push(`ไม่มีดาวหลักในธาตุ${ELEMENTS[el].th}เลย เรื่อง${ELEMENTS[el].theme}จึงเป็นสิ่งที่คุณต้องตั้งใจฝึกมากกว่าเรื่องอื่น`);
+  if (sun.length === 1) westernParas.push(`ข้อที่ควรรู้ทันตัวเอง: ${SIGN_VOICE[sun[0]].shadow}`);
+  sections.push({ id: 'western', title: 'โหราศาสตร์ตะวันตก (ดวงกำเนิด)', paragraphs: westernParas });
 
-  // Thai (provisional)
+  // ---------- Thai (provisional) ----------
   const thaiSun = signsOf(thai, 'Sun');
   const thaiMoon = signsOf(thai, 'Moon');
-  const thaiParas = ['ส่วนนี้ยังเป็นฉบับทดลอง: อ่านตามหลักโหราศาสตร์ไทยแบบนิรายนะ และรอโหรไทยตรวจทานก่อนเปิดใช้เต็มรูปแบบ', ...thaiReadingParagraphs(buildThaiFacts(thai))];
+  const thaiParas = ['ส่วนนี้ยังเป็นฉบับทดลอง อ่านตามหลักโหราศาสตร์ไทยแบบนิรายนะ และรอโหรไทยตรวจทานก่อนเปิดใช้เต็มรูปแบบ'];
+  thaiParas.push(...thaiReadingParagraphs(thaiFacts));
+  if (sun.length === 1 && thaiSun.length === 1 && THAI_SIGN_TO_TROPICAL[thaiSun[0]] !== sun[0]) {
+    thaiParas.push(`ทำไมราศีถึงไม่ตรงกับแบบตะวันตก: โหราศาสตร์ไทยนับจักรราศีจากดาวฤกษ์ (นิรายนะ) ซึ่งต่างจากแบบตะวันตกราว 24 องศา ดวงอาทิตย์ของคุณจึงอยู่ราศี${thaiSun[0]}ในแบบไทย แต่อยู่${signTh(sun[0])}ในแบบตะวันตก ทั้งสองแบบถูกต้องตามระบบของตัวเอง`);
+  }
   sections.push({ id: 'thai', title: 'โหราศาสตร์ไทย (ฉบับทดลอง)', provisional: true, paragraphs: thaiParas });
 
-  // Tarot
-  const tarotParas = [`ไพ่ทาโรต์ 3 ใบสำหรับหัวข้อ${tarot.focusLabel} (ไพ่ตั้งตรงทั้งหมด):`];
-  for (const card of tarot.cards) {
-    tarotParas.push(`${card.positionLabel}: ${card.nameTh} (${card.name}) ชวนให้นึกถึง${card.reflection} คำถามให้ลองคิดต่อ: ${card.question}`);
-  }
+  // ---------- Tarot ----------
+  const picked = Boolean(tarot.audit?.picks);
+  const tarotParas = [`ไพ่ทาโรต์ 3 ใบ${picked ? 'ที่คุณเลือกเองจากสำรับ 78 ใบ' : 'จากสำรับ 78 ใบ'} สำหรับหัวข้อ${tarot.focusLabel} (ไพ่ตั้งตรงทั้งหมด)`];
+  const seenSuits = new Set();
+  for (const card of tarot.cards) tarotParas.push(tarotParagraph(card, seenSuits));
+  tarotParas.push(...tarotTie(tarot, balance.dominant));
   tarotParas.push(tarot.notice);
   sections.push({ id: 'tarot', title: 'ไพ่ทาโรต์', paragraphs: tarotParas });
 
-  // Synthesis
-  const nextCard = tarot.cards.find((c) => c.position === 'next_step');
+  // ---------- Synthesis: the portrait first, then where the systems agree ----------
   const synth = [];
-  const sunText = sun.length === 1 ? `ดวงอาทิตย์${signTh(sun[0])}` : 'ดวงอาทิตย์ของคุณ';
-  if (balance.dominant) {
-    synth.push(`${FOCUS_CLOSING[focus]} ${sunText}และธาตุ${ELEMENTS[balance.dominant].th}ที่เด่นในดวง ชี้ว่าคุณมีทุนเดิมด้าน${ELEMENTS[balance.dominant].theme} ลอง${ELEMENTS[balance.dominant].tip}`);
-  } else if (balance.tied.length) {
-    synth.push(`${FOCUS_CLOSING[focus]} ${sunText}และธาตุ${balance.tied.map((el) => ELEMENTS[el].th).join('กับธาตุ')}ที่มีน้ำหนักพอกันในดวง ชี้ว่าคุณมีวิธีรับมือได้หลายแบบ ลอง${ELEMENTS[balance.tied[0]].tip} หรือ${ELEMENTS[balance.tied[1]].tip}`);
+  const portrait = [];
+  if (sun.length) portrait.push(`${you}เป็นคนที่${voiceOf(sun, 'core')}`);
+  if (moon.length) portrait.push(`ลึก ๆ แล้วใจจะสงบเมื่อ${voiceOf(moon, 'need')}`);
+  if (asc) portrait.push(`ส่วนคนที่เพิ่งรู้จักมักเห็นคุณเป็นคน${SIGN_VOICE[asc].style}`);
+  if (portrait.length) synth.push(`${portrait.join(' ')} (อ่านจากดวงอาทิตย์${sun.length ? signTh(sun[0]) : ''}${moon.length === 1 ? ` ดวงจันทร์${signTh(moon[0])}` : ''}${asc ? ` และลัคนา${signTh(asc)}` : ''})`);
+
+  const shared = sharedHouses(western, thai);
+  if (shared.length) {
+    const list = shared.map((x) => `${PLANET_TH[x.body]}ในเรือนที่ ${x.w}`).join(' ');
+    const sunShared = shared.find((x) => x.body === 'Sun');
+    const moonShared = shared.find((x) => x.body === 'Moon');
+    let meaning;
+    if (sunShared && moonShared) meaning = `ตัวตนของคุณเติบโตผ่านเรื่อง${WESTERN_HOUSES[sunShared.w - 1]} และใจคุณผูกอยู่กับเรื่อง${WESTERN_HOUSES[moonShared.w - 1]}`;
+    else meaning = `เรื่อง${WESTERN_HOUSES[shared[0].w - 1]}จึงเป็นแกนสำคัญของชีวิตคุณ`;
+    const lordHouse = thaiFacts?.lagnaLord?.house;
+    const lordAgrees = lordHouse && shared.some((x) => x.w === lordHouse)
+      ? ` เจ้าเรือนลัคนาแบบไทย (ดาว${thaiFacts.lagnaLord.planet}) ก็อยู่เรือนที่ ${lordHouse} ด้วย จึงเป็นเรื่องที่ดวงของคุณย้ำมากที่สุด` : '';
+    synth.push(`จุดที่สองศาสตร์เห็นตรงกัน ทั้งที่คำนวณคนละวิธี: ${list} ทั้งแบบตะวันตกและแบบไทย เมื่อสองระบบชี้ไปที่เดียวกัน เราให้น้ำหนักกับเรื่องนั้นมากขึ้น ${meaning}${lordAgrees}`);
+  } else if (thaiFacts?.lagnaLord) {
+    synth.push(`มุมไทยเสริมภาพนี้: เจ้าเรือนลัคนาของคุณอยู่เรือน${thaiFacts.lagnaLord.houseName} ${LORD_HINT(thaiFacts.lagnaLord.house)}`);
   }
-  if (nextCard) synth.push(`ไพ่${nextCard.nameTh}ในตำแหน่งก้าวถัดไปเสริมภาพนี้: ${nextCard.reflection}`);
+
+  const nextCard = tarot.cards.find((c) => c.position === 'next_step');
+  const element = balance.dominant ? ELEMENTS[balance.dominant] : null;
+  if (nextCard && element) synth.push(`${FOCUS_CLOSING[focus]} ไพ่${cardTh(nextCard)}ในตำแหน่งก้าวถัดไป กับธาตุ${element.th}ที่เด่นในดวง ชวนให้ลงมือแบบที่เป็นคุณ: ${element.tip}`);
+  else if (nextCard) synth.push(`${FOCUS_CLOSING[focus]} ไพ่${cardTh(nextCard)}ในตำแหน่งก้าวถัดไปชวนให้นึกถึง${nextCard.reflection}`);
   if (focus === 'finance') synth.push('เรื่องเงินควรตัดสินใจจากข้อมูลจริงและคำปรึกษาจากผู้เชี่ยวชาญ คำอ่านนี้ใช้เพื่อสะท้อนความคิดเท่านั้น');
-  synth.push('ลองเก็บคำถามจากไพ่ไว้ทบทวนในสัปดาห์นี้ แล้วสังเกตว่าคำตอบของคุณเปลี่ยนไปอย่างไร');
   sections.push({ id: 'synthesis', title: 'เชื่อมโยงเป็นภาพเดียว', paragraphs: synth });
 
   return {
@@ -184,18 +234,21 @@ export function buildOverview({ name, focus, place, western, thai, tarot }) {
     facts: {
       western: {
         sun, moon,
-        ascendant: western.angles?.ascendant?.sign || null,
+        ascendant: asc,
         elementCounts: balance.counts,
-        tightestAspect: aspect ? { bodyA: aspect.bodyA, bodyB: aspect.bodyB, aspect: aspect.aspect, orb: aspect.orb } : null,
+        tightestAspect: aspects[0] ? { bodyA: aspects[0].bodyA, bodyB: aspects[0].bodyB, aspect: aspects[0].aspect, orb: aspects[0].orb } : null,
+        sharedHouses: shared.map((x) => ({ body: x.body, house: x.w })),
       },
       thai: { status: thai.status, lagna: thai.lagna?.sign || null, sun: thaiSun, moon: thaiMoon, methodology: thai.provenance?.version, validationStatus: thai.provenance?.validationStatus },
-      tarot: { orientationMode: tarot.orientationMode, cards: tarot.cards.map((c) => ({ position: c.position, positionLabel: c.positionLabel, cardId: c.cardId, name: c.name, nameTh: c.nameTh, arcana: c.arcana, suit: c.suit, orientation: c.orientation })) },
+      tarot: { orientationMode: tarot.orientationMode, picked, cards: tarot.cards.map((c) => ({ position: c.position, positionLabel: c.positionLabel, cardId: c.cardId, name: c.name, nameTh: c.nameTh, arcana: c.arcana, suit: c.suit, orientation: c.orientation })) },
       // Short labels for the reading screen's summary tiles.
       highlights: [
         { id: 'sun', label: 'ดวงอาทิตย์', value: sun.length ? sun.map(signTh).join(' / ') : null },
         { id: 'moon', label: 'ดวงจันทร์', value: moon.length ? moon.map(signTh).join(' / ') : null },
-        { id: 'ascendant', label: 'ลัคนา', value: western.angles?.ascendant ? signTh(western.angles.ascendant.sign) : null },
+        { id: 'ascendant', label: 'ลัคนา', value: asc ? signTh(asc) : null },
       ].filter((h) => h.value),
     },
   };
 }
+
+const LORD_HINT = (house) => LORD_IN_HOUSE[house - 1];

@@ -1,3 +1,5 @@
+import { SIGN_VOICE, THAI_SIGN_TO_TROPICAL, THAI_PLANET_KEY, THAI_PLANET_SHORT, LORD_IN_HOUSE } from './voice.mjs';
+
 // Reads the Thai (sidereal, whole-sign) chart the way Thai astrologers talk about it:
 // ลัคนา, the twelve เรือน from ตนุ to วินาศ, the lord of the ลัคนา and where it sits,
 // and planets in their own sign (เกษตร), exaltation (อุจจ์) or fall (นิจ).
@@ -26,7 +28,7 @@ export const THAI_HOUSES = [
 
 // เกษตร (own sign). กุมภ์ is read with เสาร์ here; many Thai texts also give it to ราหู.
 const RULER = {
-  เมษ: 'Mars', พฤษภ: 'Venus', เมถุน: 'Mercury', กรกฎ: 'Moon', สิงห์: 'Sun', กันย์: 'Mercury',
+  เมษ: 'Mars', พฤษภ: 'Venus', มิถุน: 'Mercury', กรกฎ: 'Moon', สิงห์: 'Sun', กันย์: 'Mercury',
   ตุล: 'Venus', พิจิก: 'Mars', ธนู: 'Jupiter', มกร: 'Saturn', กุมภ์: 'Saturn', มีน: 'Jupiter',
 };
 const CO_RULER = { กุมภ์: 'Rahu' };
@@ -79,27 +81,36 @@ export function buildThaiFacts(thai) {
   };
 }
 
+const joinTh = (items) => (items.length <= 1 ? items.join('') : items.length === 2 ? `${items[0]}กับ${items[1]}` : `${items.slice(0, -1).join(' ')} และ${items[items.length - 1]}`);
+
 // Plain template text, used when the Claude writer is not available.
+// Each paragraph names what it rests on (ลัคนา, a เรือน, a dignity), then says what it means.
 export function thaiReadingParagraphs(facts) {
   if (!facts) return [];
   const out = [];
   if (!facts.timed) {
     out.push('ไม่ทราบเวลาเกิด จึงยังตั้งลัคนาและเรือนชะตาแบบไทยไม่ได้ ส่วนนี้จึงดูได้เฉพาะดาวที่อยู่ในราศีเด่น');
   } else {
-    out.push(`ลัคนาของคุณแบบไทยอยู่ราศี${facts.lagna} ลัคนาคือจุดตั้งต้นของดวง บอกว่าคุณ "ออกตัว" กับโลกอย่างไร และใช้นับเรือนชะตาทั้งสิบสองเรือน`);
+    const trop = THAI_SIGN_TO_TROPICAL[facts.lagna];
+    const voice = SIGN_VOICE[trop];
+    out.push(`ลัคนาแบบไทยของคุณอยู่ราศี${facts.lagna} โหรไทยตั้งทั้งดวงจากจุดนี้ คนลัคนา${facts.lagna}มักถูกมองว่า${voice.style} ส่วนข้างในเป็นคนที่${voice.core}`);
     const lord = facts.lagnaLord;
     if (lord) {
-      const co = lord.coRuler ? ` (ตำราไทยบางสายนับ${lord.coRuler}เป็นเจ้าเรือนร่วม)` : '';
-      out.push(`ดาว${lord.planet}เป็นเจ้าเรือนลัคนา${co} และไปอยู่เรือน${lord.houseName} (เรือนที่ ${lord.house}) ซึ่งเป็นเรือนของ${lord.houseMeaning} โหรไทยมักอ่านว่าเรื่องในเรือนนี้คือสิ่งที่ชีวิตคุณวนกลับมาให้ความสำคัญเสมอ`);
+      const co = lord.coRuler ? ` (บางตำรานับ${lord.coRuler}เป็นเจ้าเรือนร่วมด้วย)` : '';
+      out.push(`เจ้าเรือนลัคนาคือดาว${lord.planet}${co} ไปอยู่เรือน${lord.houseName} เรือนของ${lord.houseMeaning} ${LORD_IN_HOUSE[lord.house - 1]}`);
     }
-    const busy = facts.houses.filter((h) => h.planets.length >= 2);
-    for (const h of busy) out.push(`เรือน${h.name} (${h.meaning}) มีดาว${h.planets.join(' ')}อยู่รวมกัน เรื่องของเรือนนี้จึงเป็นเรื่องที่มีน้ำหนักในดวงของคุณ`);
+    const busy = facts.houses.filter((h) => h.planets.length >= 2).sort((a, b) => b.planets.length - a.planets.length).slice(0, 3);
+    for (const h of busy) {
+      const keys = h.planets.map((p) => THAI_PLANET_SHORT[p]).filter(Boolean);
+      out.push(`เรือน${h.name} (${h.meaning}) มีดาว${joinTh(h.planets)}อยู่ด้วยกัน เรื่องนี้ในชีวิตคุณจึงมีทั้ง${joinTh(keys)}ปนกันอยู่ และเป็นเรือนที่มีน้ำหนักมากในดวง`);
+    }
   }
   for (const p of facts.planets.filter((x) => x.dignity)) {
     const where = p.houseName ? ` ในเรือน${p.houseName}` : '';
-    if (p.dignity === 'เกษตร') out.push(`ดาว${p.planet}อยู่ราศี${p.sign}ซึ่งเป็นบ้านของตัวเอง (เกษตร)${where} ดาวดวงนี้จึงทำงานได้เต็มที่และเป็นจุดแข็ง`);
-    if (p.dignity === 'อุจจ์') out.push(`ดาว${p.planet}เป็นอุจจ์ในราศี${p.sign}${where} ถือเป็นดาวที่มีกำลังมาก ส่งเสริมเรื่องของดาวนี้ให้เด่นขึ้น`);
-    if (p.dignity === 'นิจ') out.push(`ดาว${p.planet}เป็นนิจในราศี${p.sign}${where} ไม่ได้แปลว่าร้าย แต่เรื่องของดาวนี้มักต้องใช้ความเข้าใจตัวเองมากกว่าคนอื่น และเติบโตได้ดีเมื่อใส่ใจตรงนี้`);
+    const key = THAI_PLANET_KEY[p.planet];
+    if (p.dignity === 'เกษตร') out.push(`ดาว${p.planet}อยู่ราศี${p.sign}ซึ่งเป็นบ้านของตัวเอง (เกษตร)${where} เรื่อง${key}จึงทำงานได้เต็มกำลังและเป็นจุดแข็งของคุณ`);
+    if (p.dignity === 'อุจจ์') out.push(`ดาว${p.planet}เป็นอุจจ์ในราศี${p.sign}${where} คือดาวที่มีกำลังมากที่สุดตำแหน่งหนึ่ง เรื่อง${key}จึงเด่นเป็นพิเศษในดวงคุณ`);
+    if (p.dignity === 'นิจ') out.push(`ดาว${p.planet}เป็นนิจในราศี${p.sign}${where} ไม่ได้แปลว่าร้าย แต่เรื่อง${key}มักไม่ได้มาง่าย ต้องเข้าใจตัวเองมากกว่าคนอื่น และคนที่ผ่านจุดนี้มาได้มักลึกซึ้งกว่าคนทั่วไป`);
   }
   return out;
 }
