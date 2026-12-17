@@ -109,7 +109,18 @@ export function drawTarot(input = {}) {
 }
 
 // Deterministic: the same seed, focus and mode always give the same cards, so a saved reading can be shown again.
-export function drawTarotFromSeed({ focus = 'general', orientationMode = TAROT_DEFAULT_ORIENTATION_MODE, seed, drawId, drawnAt }) {
+export function validatePicks(picks, deckSize = TAROT_DECK.length) {
+  if (picks === undefined || picks === null) return null;
+  if (!Array.isArray(picks) || picks.length !== 3) throw new EngineInputError('กรุณาเลือกไพ่ให้ครบ 3 ใบ');
+  if (!picks.every((n) => Number.isInteger(n) && n >= 0 && n < deckSize) || new Set(picks).size !== 3) {
+    throw new EngineInputError('ไพ่ที่เลือกไม่ถูกต้อง');
+  }
+  return picks;
+}
+
+// The deck is shuffled from the seed, face down; picks are the places in that shuffled
+// deck the reader chose (0 to 77). Without picks, the top three cards are used.
+export function drawTarotFromSeed({ focus = 'general', orientationMode = TAROT_DEFAULT_ORIENTATION_MODE, seed, drawId, drawnAt, picks }) {
   if (!Object.hasOwn(FOCI, focus)) throw new EngineInputError('focus ต้องเป็น general, love, career หรือ finance');
   if (!TAROT_ORIENTATION_MODES.includes(orientationMode)) throw new EngineInputError('orientationMode ไม่รองรับ');
   if (typeof seed !== 'string' || !/^[a-f0-9]{64}$/.test(seed)) throw new EngineInputError('seed ไม่ถูกต้อง');
@@ -119,8 +130,9 @@ export function drawTarotFromSeed({ focus = 'general', orientationMode = TAROT_D
     const other = randomInt(index + 1);
     [deck[index], deck[other]] = [deck[other], deck[index]];
   }
+  const chosen = validatePicks(picks) || [0, 1, 2];
   const cards = POSITIONS.map((position, index) => {
-    const card = deck[index];
+    const card = deck[chosen[index]];
     const reversed = orientationMode === 'upright_and_reversed' && randomInt(2) === 1;
     return {
       position: position.id,
@@ -152,6 +164,7 @@ export function drawTarotFromSeed({ focus = 'general', orientationMode = TAROT_D
       orientationMode,
       seed,
       deckCardCount: deck.length,
+      picks: picks ? chosen : null,
       drawnAt: drawnAt || null,
     },
   };

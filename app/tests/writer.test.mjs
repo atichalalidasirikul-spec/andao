@@ -36,7 +36,7 @@ test('facts carry Thai labels, transits by month, Thai traditions and the cards'
   assert.ok(f.yearAhead.byMonth[1].events.some((e) => e.startsWith('ดาวพฤหัสบดี กุมกัน') && e.includes('ดวงอาทิตย์เดิม')));
   assert.equal(f.thaiTraditions.weekdayColour, 'ม่วง');
   assert.equal(f.tarot.length, 3);
-  assert.ok(JSON.stringify(f).length < 12000, 'fact sheet stays small');
+  assert.ok(JSON.stringify(f).length < 16000, 'fact sheet stays small');
 });
 
 test('writeReading sends the facts and returns the nine sections', async () => {
@@ -112,4 +112,18 @@ test('the local file store saves once and reads back', async () => {
   assert.equal(await backend.get('readings/x.bin'), 'abc');
   assert.equal(await backend.get('readings/missing.bin'), null);
   await assert.rejects(() => backend.put('readings/x.bin', 'def'));
+});
+
+import { buildThaiFacts } from '../server/reading/thai-reading.mjs';
+import { calculateThaiChart as thaiChart } from '../server/engines/thai.mjs';
+
+test('Thai facts: Aquarius lagna, Saturn as lord in the 6th (อริ), Moon in fall (นิจ)', async () => {
+  const thai = await thaiChart({ ...input, latitude: 8.4304, longitude: 99.9631 });
+  const f = buildThaiFacts(thai);
+  assert.equal(f.lagna, 'กุมภ์');
+  assert.equal(f.lagnaLord.planet, 'เสาร์');
+  assert.equal(f.lagnaLord.houseName, 'อริ');
+  assert.equal(f.planets.find((p) => p.planet === 'จันทร์').dignity, 'นิจ');
+  assert.equal(f.houses.length, 12);
+  assert.equal(f.houses[0].name, 'ตนุ');
 });

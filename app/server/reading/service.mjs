@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { EngineInputError, EngineUnavailableError, parseBirthInput, validateCoordinates } from '../engines/common.mjs';
 import { calculateWesternChart } from '../engines/western.mjs';
 import { calculateThaiChart } from '../engines/thai.mjs';
-import { drawTarotFromSeed, TAROT_DEFAULT_ORIENTATION_MODE } from '../engines/tarot.mjs';
+import { drawTarotFromSeed, TAROT_DEFAULT_ORIENTATION_MODE, validatePicks } from '../engines/tarot.mjs';
 import { findBirthPlace } from '../../public/places.mjs';
 import { checkInvite } from './access.mjs';
 import { openReading, sealReading } from './token.mjs';
@@ -46,7 +46,7 @@ export async function composeReading(payload) {
     longitude: payload.longitude,
   };
   const [western, thai] = await Promise.all([calculateWesternChart(chartInput), calculateThaiChart(chartInput)]);
-  const tarot = drawTarotFromSeed({ focus: payload.focus, orientationMode: payload.tarotOrientationMode, seed: payload.tarotSeed, drawId: payload.readingId, drawnAt: payload.createdAt });
+  const tarot = drawTarotFromSeed({ focus: payload.focus, orientationMode: payload.tarotOrientationMode, seed: payload.tarotSeed, drawId: payload.readingId, drawnAt: payload.createdAt, picks: payload.tarotPicks || undefined });
   const overview = buildOverview({ name: payload.name, focus: payload.focus, place: payload.placeLabel, western, thai, tarot });
   return {
     charts: { western, thai, tarot },
@@ -89,6 +89,7 @@ export async function createReading(input, env = process.env, now = new Date()) 
     placeLabel: place.label,
     tarotSeed: randomBytes(32).toString('hex'),
     tarotOrientationMode: TAROT_DEFAULT_ORIENTATION_MODE,
+    tarotPicks: validatePicks(input.tarotPicks),
     consentVersion: CONSENT_VERSION,
     createdAt: now.toISOString(),
     expiresAt: new Date(now.getTime() + LINK_LIFETIME_DAYS * 86400000).toISOString(),

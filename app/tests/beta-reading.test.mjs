@@ -87,7 +87,7 @@ test('the reading text makes no forecast and states its limits', async () => {
   const { reading } = await createReading(BASE, ENV);
   const text = reading.sections.flatMap((s) => s.paragraphs).join(' ');
   assert.match(text, /ไม่ใช่การรับประกันเหตุการณ์/);
-  assert.doesNotMatch(text, /ดวงจร|ปีหน้า|transit/i);
+  assert.doesNotMatch(text, /(?<!ปิ)ดวงจร|ปีหน้า|transit/i);
 });
 
 test('unknown birth time leaves out the ascendant and says why', async () => {
@@ -138,4 +138,23 @@ test('every birth place has valid coordinates and a unique id', () => {
   for (const p of BIRTH_PLACES) {
     assert.ok(p.latitude > 5 && p.latitude < 21 && p.longitude > 97 && p.longitude < 106, p.id);
   }
+});
+
+test('"ปิดวงจร" in The World card is not mistaken for a forecast word', () => {
+  assert.doesNotMatch('การปิดวงจรอย่างสมบูรณ์', /(?<!ปิ)ดวงจร|ปีหน้า|transit/i);
+});
+
+test('readers pick their own three cards from the face-down deck', async () => {
+  const a = drawTarotFromSeed({ seed: SEED, picks: [5, 40, 77] });
+  const top = drawTarotFromSeed({ seed: SEED });
+  assert.notDeepEqual(a.cards.map((c) => c.cardId), top.cards.map((c) => c.cardId));
+  assert.deepEqual(drawTarotFromSeed({ seed: SEED, picks: [5, 40, 77] }).cards, a.cards);
+  assert.throws(() => drawTarotFromSeed({ seed: SEED, picks: [1, 1, 2] }), EngineInputError);
+  assert.throws(() => drawTarotFromSeed({ seed: SEED, picks: [1, 2, 78] }), EngineInputError);
+  const { token } = await createReading({ ...BASE, tarotPicks: [5, 40, 77] }, ENV);
+  const sealed = openReading(token, ENV.ANDAO_READING_SECRET);
+  assert.deepEqual(sealed.tarotPicks, [5, 40, 77]);
+  const expected = drawTarotFromSeed({ seed: sealed.tarotSeed, picks: [5, 40, 77] });
+  const view = await viewReading({ token }, ENV);
+  assert.deepEqual(view.reading.facts.tarot.cards.map((c) => c.cardId), expected.cards.map((c) => c.cardId));
 });

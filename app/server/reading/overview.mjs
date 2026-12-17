@@ -1,3 +1,5 @@
+import { buildThaiFacts, thaiReadingParagraphs } from './thai-reading.mjs';
+
 // Builds the one natal overview reading for the free beta (Thai text).
 // Everything here is template text driven by engine facts, so each sentence can
 // be traced to a calculated position or a drawn card. No forecasts, no transits.
@@ -149,13 +151,9 @@ export function buildOverview({ name, focus, place, western, thai, tarot }) {
   sections.push({ id: 'western', title: 'โหราศาสตร์ตะวันตก (ดวงกำเนิด)', paragraphs: westernParas.filter(Boolean) });
 
   // Thai (provisional)
-  const thaiParas = ['ส่วนนี้ยังเป็นฉบับทดลอง (provisional): วิธีคำนวณแบบไทยของเรายังรอการตรวจสอบจากผู้เชี่ยวชาญโหราศาสตร์ไทย จึงแสดงเฉพาะตำแหน่งที่คำนวณได้ และยังไม่ตีความเชิงทำนาย'];
   const thaiSun = signsOf(thai, 'Sun');
   const thaiMoon = signsOf(thai, 'Moon');
-  if (thai.lagna) thaiParas.push(`ลัคนาแบบไทย (นิรายนะ อายนางศะลาหิรี): ราศี${thai.lagna.sign}`);
-  if (thaiSun.length) thaiParas.push(`ดวงอาทิตย์แบบไทยอยู่ราศี${thaiSun.join(' หรือ ราศี')}`);
-  if (thaiMoon.length) thaiParas.push(`ดวงจันทร์แบบไทยอยู่ราศี${thaiMoon.join(' หรือ ราศี')}`);
-  thaiParas.push('ราศีแบบไทยมักต่างจากแบบตะวันตกราว 1 ราศี เพราะโหราศาสตร์ไทยนับราศีจากกลุ่มดาวจริง (นิรายนะ) ส่วนแบบตะวันตกนับจากฤดูกาล (สายนะ) ห่างกันประมาณ 24 องศา');
+  const thaiParas = ['ส่วนนี้ยังเป็นฉบับทดลอง: อ่านตามหลักโหราศาสตร์ไทยแบบนิรายนะ และรอโหรไทยตรวจทานก่อนเปิดใช้เต็มรูปแบบ', ...thaiReadingParagraphs(buildThaiFacts(thai))];
   sections.push({ id: 'thai', title: 'โหราศาสตร์ไทย (ฉบับทดลอง)', provisional: true, paragraphs: thaiParas });
 
   // Tarot
