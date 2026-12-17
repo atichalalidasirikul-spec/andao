@@ -69,6 +69,20 @@ test('a reading link reopens the same reading and carries no readable birth data
   assert.deepEqual(opened.reading.sections, created.reading.sections);
 });
 
+test('the reading carries what the app screen shows: summary tiles and named upright cards', async () => {
+  const { reading } = await createReading(BASE, ENV);
+  assert.deepEqual(reading.facts.highlights.map((h) => h.id), ['sun', 'moon', 'ascendant']);
+  assert.equal(reading.facts.highlights[0].value, 'ราศีเมถุน');
+  assert.equal(reading.facts.highlights[2].value, 'ราศีตุลย์');
+  assert.equal(reading.facts.tarot.cards.length, 3);
+  for (const card of reading.facts.tarot.cards) {
+    assert.ok(card.nameTh && card.name && card.positionLabel);
+    assert.equal(card.orientation, 'upright');
+  }
+  const unknown = await createReading({ ...BASE, birthTime: undefined, birthTimeAccuracy: 'unknown' }, ENV);
+  assert.ok(!unknown.reading.facts.highlights.some((h) => h.id === 'ascendant'));
+});
+
 test('the reading text makes no forecast and states its limits', async () => {
   const { reading } = await createReading(BASE, ENV);
   const text = reading.sections.flatMap((s) => s.paragraphs).join(' ');
